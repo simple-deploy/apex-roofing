@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumina Dental Studio — Premium Cosmetic & General Dentistry | Melbourne</title>
+  <title>Apex Roofing Specialists — Premium Roofing & Restorations | Melbourne</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
     rel="stylesheet">
@@ -15,19 +15,24 @@
   </script>
   <style>
     :root {
-      --teal: #0a7c8c;
-      --teal-d: #065f6d;
-      --teal-l: #0fa3b8;
-      --mint: #d4f2f5;
+      --primary: #0f172a;
+      /* Deep Slate Navy */
+      --accent: #2563eb;
+      /* Clean Royal Blue */
+      --accent-soft: #eff6ff;
+      /* Very Soft Blue Tint */
       --white: #ffffff;
-      --ivory: #f9f7f4;
-      --ivory2: #f2ede6;
-      --text: #1c2b2e;
-      --muted: #7a8e90;
-      --border: #e0dbd4;
-      --dark: #0d1f23;
-      --card: #ffffff;
-      --gap: 88px;
+      --dark: #0f172a;
+      /* Hero background / dark sections */
+      --bg: #f8fafc;
+      /* Ultra Light Gray-Blue */
+      --bg-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      /* Soft slate for text */
+      --border: #e2e8f0;
+      --glass: rgba(255, 255, 255, 0.8);
+      --gap: 100px;
     }
 
     * {
@@ -42,10 +47,12 @@
 
     body {
       font-family: 'Nunito Sans', sans-serif;
-      background: var(--ivory);
+      background: var(--bg);
       color: var(--text);
       font-size: 16px;
-      line-height: 1.75;
+      line-height: 1.85;
+      /* Increased for simplicity/readability */
+      letter-spacing: 0.1px;
     }
 
     img {
@@ -60,11 +67,11 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: var(--ivory);
+      background: var(--bg);
     }
 
     ::-webkit-scrollbar-thumb {
-      background: var(--teal);
+      background: var(--muted);
       border-radius: 4px;
     }
 
@@ -75,15 +82,16 @@
       left: 0;
       right: 0;
       z-index: 999;
-      height: 72px;
+      height: 80px;
+      /* Taller for a premium feel */
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 56px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+      padding: 0 64px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
     }
 
     .nav-logo {
@@ -93,43 +101,49 @@
     }
 
     .logo-mark {
-      width: 36px;
-      height: 36px;
-      background: var(--teal);
-      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 12px;
+      /* Modern squircle */
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .logo-mark:hover {
+      transform: rotate(10deg) scale(1.05);
     }
 
     .logo-mark svg {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       fill: white;
     }
 
     .logo-text {
       font-family: 'Syne', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.3px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
     }
 
     .logo-text span {
-      color: var(--teal);
+      color: var(--accent);
     }
 
     .logo-sub {
-      font-size: 0.6rem;
-      letter-spacing: 2.5px;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--muted);
       font-family: 'Nunito Sans', sans-serif;
-      font-weight: 400;
+      font-weight: 600;
       display: block;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .nav-links {
@@ -142,30 +156,30 @@
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      transition: color .2s;
+      transition: color .2s ease;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--teal);
+      color: var(--primary);
     }
 
     .nav-cta {
-      background: var(--teal) !important;
+      background: var(--primary) !important;
       color: white !important;
-      padding: 10px 26px;
-      border-radius: 100px !important;
+      padding: 12px 28px;
+      border-radius: 12px !important;
       font-weight: 700 !important;
-      transition: background .2s, transform .15s !important;
+      font-size: 0.8rem !important;
+      transition: all 0.3s ease !important;
     }
 
     .nav-cta:hover {
-      background: var(--teal-d) !important;
-      transform: translateY(-1px);
+      background: var(--accent) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.15);
     }
 
     .nav-emergency {
@@ -187,7 +201,8 @@
     /* ════════ PAGE SYSTEM ════════ */
     .page {
       display: none;
-      padding-top: 72px;
+      padding-top: 100px;
+      /* Increased to prevent cut-off and add air */
     }
 
     .page.active {
@@ -209,66 +224,60 @@
 
     /* ════════ BUTTONS ════════ */
     .btn-teal {
-      background: var(--teal);
+      background: var(--primary);
       color: white;
       border: none;
-      padding: 14px 36px;
-      border-radius: 100px;
+      padding: 16px 40px;
+      border-radius: 14px;
       font-family: 'Nunito Sans', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
       cursor: pointer;
-      transition: background .2s, transform .15s, box-shadow .2s;
-      box-shadow: 0 4px 20px rgba(10, 124, 140, 0.25);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
     }
 
     .btn-teal:hover {
-      background: var(--teal-d);
+      background: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(10, 124, 140, 0.35);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
     }
 
     .btn-outline-teal {
       background: transparent;
-      color: var(--teal);
-      border: 1.5px solid var(--teal);
-      padding: 13px 34px;
-      border-radius: 100px;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 14px 38px;
+      border-radius: 14px;
       font-family: 'Nunito Sans', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
       cursor: pointer;
-      transition: background .2s, color .2s;
+      transition: all 0.3s ease;
     }
 
     .btn-outline-teal:hover {
-      background: var(--teal);
+      background: var(--primary);
       color: white;
     }
 
     .btn-white {
       background: white;
-      color: var(--teal);
+      color: var(--primary);
       border: none;
-      padding: 14px 36px;
-      border-radius: 100px;
+      padding: 16px 40px;
+      border-radius: 14px;
       font-family: 'Nunito Sans', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
       cursor: pointer;
-      transition: all .2s;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     }
 
     .btn-white:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
     }
 
     /* ════════ SECTION PRIMITIVES ════════ */
@@ -279,35 +288,37 @@
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--mint);
-      color: var(--teal);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 2px;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 100px;
-      margin-bottom: 18px;
+      padding: 8px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
     }
 
     .chip-dark {
-      background: rgba(212, 242, 245, 0.12);
-      color: #7de8f3;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      backdrop-filter: blur(10px);
     }
 
     .sec-h {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 3.2vw, 2.9rem);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      /* Slightly larger */
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--primary);
+      margin-bottom: 24px;
+      letter-spacing: -1.5px;
     }
 
     .sec-h em {
-      color: var(--teal);
+      color: var(--accent);
       font-style: normal;
     }
 
@@ -316,7 +327,7 @@
     }
 
     .sec-h-white em {
-      color: #7de8f3;
+      color: var(--accent);
     }
 
     .sec-p {
@@ -332,7 +343,7 @@
 
     /* ════════ HERO ════════ */
     .hero {
-      background: var(--dark);
+      background: var(--primary);
       display: grid;
       grid-template-columns: 1fr 1fr;
       min-height: calc(100vh - 72px);
@@ -388,23 +399,25 @@
       font-family: 'Syne', sans-serif;
       font-size: clamp(2.8rem, 5vw, 4.4rem);
       font-weight: 800;
-      color: var(--white);
+      color: var(--white) !important;
       line-height: 1.05;
       letter-spacing: -1px;
       margin-bottom: 22px;
+      padding-top: 40px;
+      /* Fix cut-off */
     }
 
     .hero h1 .teal {
-      color: #7de8f3;
+      color: var(--accent);
     }
 
     .hero h1 .outline {
-      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
       color: transparent;
     }
 
     .hero p {
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.75);
       font-size: 1rem;
       font-weight: 300;
       max-width: 460px;
@@ -454,29 +467,27 @@
       font-size: 0.78rem;
     }
 
-    /* hero right — image collage */
+    /* hero right — single image */
     .hero-right {
       position: relative;
       overflow: hidden;
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 3px;
+      display: block;
     }
 
-    .hero-img-top,
-    .hero-img-bot {
+    .hero-img-main {
+      width: 100%;
+      height: 100%;
       overflow: hidden;
     }
 
-    .hero-img-top img,
-    .hero-img-bot img {
+    .hero-img-main img {
+      width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 8s ease;
     }
 
-    .hero-right:hover .hero-img-top img,
-    .hero-right:hover .hero-img-bot img {
+    .hero-right:hover .hero-img-main img {
       transform: scale(1.04);
     }
 
@@ -514,7 +525,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--teal);
+      background: var(--accent);
       flex-shrink: 0;
     }
 
@@ -545,7 +556,7 @@
     }
 
     .svt-card {
-      background: var(--ivory);
+      background: var(--bg-alt);
       border-radius: 16px;
       padding: 32px 28px;
       position: relative;
@@ -556,11 +567,11 @@
 
     .svt-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 16px 48px rgba(10, 124, 140, 0.1);
+      box-shadow: 0 16px 48px rgba(15, 23, 42, 0.1);
     }
 
     .svt-card.featured {
-      background: var(--teal);
+      background: var(--primary);
     }
 
     .svt-card::after {
@@ -578,7 +589,7 @@
       width: 50px;
       height: 50px;
       border-radius: 14px;
-      background: var(--mint);
+      background: var(--accent-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -620,7 +631,7 @@
       height: 32px;
       border-radius: 50%;
       background: white;
-      color: var(--teal);
+      color: var(--accent);
       font-size: 1rem;
       margin-top: 20px;
       transition: transform .2s;
@@ -688,7 +699,8 @@
       left: 50%;
       transform: translate(-50%, -50%);
       background: white;
-      color: var(--teal);
+      background: white;
+      color: var(--accent);
       width: 26px;
       height: 26px;
       border-radius: 50%;
@@ -717,7 +729,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: var(--teal);
+      background: var(--accent);
       color: white;
       font-size: 0.62rem;
       font-weight: 700;
@@ -748,8 +760,8 @@
     .ba-tag {
       display: inline-block;
       margin-top: 10px;
-      background: var(--mint);
-      color: var(--teal);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 1.5px;
@@ -771,7 +783,7 @@
     }
 
     .team-card {
-      background: var(--ivory);
+      background: var(--bg-alt);
       border-radius: 20px;
       overflow: hidden;
       transition: transform .3s, box-shadow .3s;
@@ -816,7 +828,7 @@
     }
 
     .team-role {
-      color: var(--teal);
+      color: var(--accent);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 1.5px;
@@ -831,8 +843,8 @@
     }
 
     .cred-badge {
-      background: var(--mint);
-      color: var(--teal-d);
+      background: var(--accent-soft);
+      color: var(--primary);
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.5px;
@@ -887,7 +899,7 @@
     }
 
     .testi-av.a {
-      background: linear-gradient(135deg, var(--teal), var(--teal-d));
+      background: linear-gradient(135deg, var(--accent), var(--primary));
     }
 
     .testi-av.b {
@@ -899,7 +911,7 @@
     }
 
     .testi-av.d {
-      background: linear-gradient(135deg, var(--teal-l), var(--teal));
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent));
     }
 
     .testi-av.e {
@@ -938,7 +950,7 @@
 
     /* ════════ STATS BAND ════════ */
     .stats-band {
-      background: var(--teal);
+      background: var(--primary);
       padding: 60px 56px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1010,7 +1022,7 @@
       align-items: flex-start;
       gap: 14px;
       padding: 16px 20px;
-      background: var(--ivory);
+      background: var(--bg-alt);
       border-radius: 12px;
       transition: background .2s;
     }
@@ -1080,7 +1092,7 @@
       top: 0;
       bottom: 0;
       width: 45%;
-      background: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=75&auto=format&fit=crop') center/cover no-repeat;
+      background: url('images/hero.png') center/cover no-repeat;
       opacity: 0.12;
     }
 
@@ -1116,7 +1128,7 @@
       width: 52px;
       height: 52px;
       min-width: 52px;
-      background: var(--mint);
+      background: var(--accent-soft);
       border-radius: 14px;
       display: flex;
       align-items: center;
@@ -1178,7 +1190,7 @@
     }
 
     .guarantee-wrap {
-      background: var(--teal);
+      background: var(--primary);
       padding: 72px 56px;
       display: flex;
       align-items: center;
@@ -1262,8 +1274,8 @@
     }
 
     .svc-item:hover {
-      border-color: var(--teal);
-      box-shadow: 0 8px 28px rgba(10, 124, 140, 0.1);
+      border-color: var(--accent);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
       transform: translateY(-3px);
     }
 
@@ -1290,8 +1302,8 @@
 
     .svc-item-price {
       display: inline-block;
-      background: var(--mint);
-      color: var(--teal-d);
+      background: var(--accent-soft);
+      color: var(--primary);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 1.5px;
@@ -1333,8 +1345,9 @@
     }
 
     .bleft {
-      background: var(--teal);
-      padding: 70px 56px;
+      background: var(--primary) !important;
+      color: white !important;
+      padding: 80px 56px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1366,6 +1379,49 @@
       pointer-events: none;
     }
 
+    /* Floating decorative elements */
+    .bleft-decoration {
+      position: absolute;
+      top: 100px;
+      right: 80px;
+      width: 120px;
+      height: 120px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bleft-decoration-2 {
+      position: absolute;
+      bottom: 150px;
+      left: 60px;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
     .bleft-content {
       position: relative;
       z-index: 2;
@@ -1386,7 +1442,7 @@
     }
 
     .bleft h2 em {
-      color: #a3f0f8;
+      color: var(--accent);
       font-style: normal;
     }
 
@@ -1429,9 +1485,9 @@
     }
 
     .b-info-item span {
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.75);
       font-size: 0.8rem;
-      font-weight: 300;
+      font-weight: 400;
     }
 
     .b-avail {
@@ -1442,7 +1498,7 @@
     }
 
     .b-avail h4 {
-      color: #a3f0f8;
+      color: var(--accent);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 2px;
@@ -1492,9 +1548,21 @@
     }
 
     .bright {
-      background: var(--ivory);
+      background: var(--bg-alt);
       padding: 60px 48px;
       overflow-y: auto;
+      position: relative;
+    }
+
+    .bright::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(10, 124, 140, 0.02) 0%, transparent 50%);
+      pointer-events: none;
     }
 
     .bright h3 {
@@ -1504,6 +1572,75 @@
       color: var(--text);
       margin-bottom: 28px;
       letter-spacing: -0.3px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bright h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: 2px;
+    }
+
+    /* Booking Steps */
+    .booking-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .step.active .step-number {
+      background: var(--teal);
+      color: white;
+      box-shadow: 0 4px 12px rgba(10, 124, 140, 0.3);
+    }
+
+    .step-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .step.active .step-label {
+      color: var(--teal);
+    }
+
+    .step-line {
+      width: 60px;
+      height: 2px;
+      background: var(--border);
+      margin: 0 16px;
     }
 
     .fg {
@@ -1518,6 +1655,14 @@
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-icon {
+      font-size: 1rem;
+      opacity: 0.7;
     }
 
     .fg input,
@@ -1613,7 +1758,7 @@
       background: var(--teal);
       color: white;
       border: none;
-      padding: 16px;
+      padding: 16px 24px;
       border-radius: 100px;
       font-family: 'Nunito Sans', sans-serif;
       font-size: 0.85rem;
@@ -1624,12 +1769,43 @@
       transition: background .2s, transform .15s, box-shadow .2s;
       box-shadow: 0 4px 20px rgba(10, 124, 140, 0.3);
       margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-dental::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .submit-dental:hover::before {
+      left: 100%;
     }
 
     .submit-dental:hover {
       background: var(--teal-d);
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(10, 124, 140, 0.4);
+    }
+
+    .btn-icon,
+    .btn-arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .submit-dental:hover .btn-arrow {
+      transform: translateX(4px);
     }
 
     .book-note {
@@ -1918,11 +2094,11 @@
       width: 60px;
       height: 60px;
       border-radius: 50%;
-      background: var(--teal);
+      background: var(--primary);
       color: white;
       border: none;
       outline: none;
-      box-shadow: 0 18px 35px rgba(10, 124, 140, 0.3);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.3);
       cursor: pointer;
       z-index: 1005;
       display: grid;
@@ -1965,8 +2141,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 18px 18px 12px;
-      border-bottom: 1px solid #ebeff0;
-      background: linear-gradient(135deg, var(--teal), var(--teal-l));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--primary);
       color: white;
     }
 
@@ -2014,7 +2190,7 @@
 
     .chatbot-message.user {
       margin-left: auto;
-      background: var(--teal);
+      background: var(--primary);
       color: white;
       border-bottom-right-radius: 4px;
     }
@@ -2033,9 +2209,9 @@
     }
 
     .chatbot-button {
-      background: #eef9fb;
-      border: 1px solid #d5eef0;
-      color: var(--teal-d);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
       border-radius: 999px;
       padding: 10px 14px;
       font-size: .82rem;
@@ -2045,7 +2221,7 @@
     }
 
     .chatbot-button:hover {
-      background: var(--teal);
+      background: var(--primary);
       color: white;
       transform: translateY(-1px);
     }
@@ -2070,7 +2246,7 @@
     .chatbot-input-area .chatbot-send {
       margin-top: 10px;
       width: 100%;
-      background: var(--teal);
+      background: var(--primary);
       color: white;
       border: none;
       border-radius: 12px;
@@ -2308,13 +2484,12 @@
     <div class="nav-logo">
       <div class="logo-mark">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M12 2C8.5 2 6 4.5 6 7c0 1.8.8 3.4 2 4.5V20a2 2 0 004 0v-3h0v3a2 2 0 004 0v-8.5c1.2-1.1 2-2.7 2-4.5 0-2.5-2.5-5-6-5z" />
+          <path d="M12 3L2 12h3v8h14v-8h3L12 3z" />
         </svg>
       </div>
       <div>
-        <div class="logo-text">Lumina <span>Dental</span></div>
-        <span class="logo-sub">Studio · Melbourne</span>
+        <div class="logo-text">Apex <span>Roofing</span></div>
+        <span class="logo-sub">Specialists · Melbourne</span>
       </div>
     </div>
     <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
@@ -2324,12 +2499,10 @@
     </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#" class="active" onclick="go('home',this)">Home</a></li>
-      <li><a href="#" onclick="go('whypick',this)">Why Choose Us</a></li>
-      <li><a href="#" onclick="go('services',this)">Our Services</a></li>
-      <li><a href="#" onclick="go('booking',this)" class="nav-cta">Book Online</a></li>
-      <li>
-        <div class="nav-emergency" onclick="alert('Emergency line: (03) 9110 2200')">🚨 Emergency</div>
-      </li>
+      <li><a href="#" onclick="go('whypick',this)">Why Us</a></li>
+      <li><a href="#" onclick="go('services',this)">Services</a></li>
+      <li><a href="#" onclick="go('booking',this)" class="nav-cta">Get a Quote</a></li>
+
     </ul>
   </nav>
 
@@ -2344,48 +2517,45 @@
           <span class="stars">★★★★★</span>
           <span>4.9 rating · 380+ Google reviews</span>
         </div>
-        <h1>Your Best<br><span class="teal">Smile</span> Starts<br>Right <span class="outline">Here.</span></h1>
-        <p>Lumina Dental Studio is Melbourne's trusted boutique dental clinic — blending advanced cosmetic dentistry
-          with gentle, patient-first general care for the whole family.</p>
+        <h1>Masters Of<br><span class="teal">Roofing</span> Excellence<br>Right <span class="outline">Here.</span></h1>
+        <p>Apex Roofing Specialists is Melbourne's trusted residential and commercial roofing partner — blending expert
+          craftsmanship
+          with premium materials for ultimate home protection.</p>
         <div class="hero-actions">
-          <button class="btn-white" onclick="go('booking',null)">Book Appointment</button>
+          <button class="btn-white" onclick="go('booking',null)">Get Free Quote</button>
           <button class="btn-outline-teal" style="border-color:rgba(255,255,255,0.35);color:rgba(255,255,255,0.85);"
             onclick="go('services',null)">View Services</button>
         </div>
         <div class="hero-badges">
-          <div class="hbadge"><span class="hbadge-icon">✅</span>
-            <div class="hbadge-text"><strong>No Gap Check-ups</strong>All major health funds</div>
+          <div class="hbadge"><span class="hbadge-icon">🛡️</span>
+            <div class="hbadge-text"><strong>25-Year Warranty</strong>On all new installations</div>
           </div>
           <div class="hbadge"><span class="hbadge-icon">⏱️</span>
-            <div class="hbadge-text"><strong>Same-Day Emergency</strong>Walk-ins welcome</div>
+            <div class="hbadge-text"><strong>Same-Day Inspection</strong>For urgent leaks</div>
           </div>
-          <div class="hbadge"><span class="hbadge-icon">😴</span>
-            <div class="hbadge-text"><strong>Sleep Dentistry</strong>Available on request</div>
+          <div class="hbadge"><span class="hbadge-icon">👷</span>
+            <div class="hbadge-text"><strong>Licensed & Insured</strong>Full liability coverage</div>
           </div>
         </div>
       </div>
       <div class="hero-right">
-        <div class="hero-img-top">
-          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&q=80&auto=format&fit=crop"
-            alt="Modern dental clinic">
-        </div>
-        <div class="hero-img-bot">
-          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=900&q=80&auto=format&fit=crop"
-            alt="Patient smiling">
+        <div class="hero-img-main">
+          <img src="images/hero.png" alt="Apex Roofing Specialists - Premium Roofing Solutions"
+            style="width:100%;height:100%;object-fit:cover;">
         </div>
         <div class="floating-stat">
           <div class="fs-item">
             <div class="fs-dot"></div>
             <div>
-              <div class="fs-num">18yr</div>
-              <div class="fs-lbl">In Practice</div>
+              <div class="fs-num">25yr</div>
+              <div class="fs-lbl">Experience</div>
             </div>
           </div>
           <div class="fs-item">
             <div class="fs-dot" style="background:#fbbf24"></div>
             <div>
-              <div class="fs-num">6,200+</div>
-              <div class="fs-lbl">Happy Patients</div>
+              <div class="fs-num">4,500+</div>
+              <div class="fs-lbl">Homes Protected</div>
             </div>
           </div>
           <div class="fs-item">
@@ -2401,91 +2571,87 @@
 
     <!-- SERVICES TEASER -->
     <section class="sec services-teaser">
-      <div class="chip">What We Treat</div>
-      <h2 class="sec-h">Everything Your Smile<br>Could Ever <em>Need</em></h2>
-      <p class="sec-p">From your first check-up to a complete smile makeover — all under one roof, with one trusted
-        team.</p>
+      <div class="chip">Our Expertise</div>
+      <h2 class="sec-h">Complete Protection For<br>Your Home's <em>Peak</em></h2>
+      <p class="sec-p">From minor repairs to complete structural overhauls — we ensure your home stays dry and secure in
+        every season.</p>
       <div class="svt-grid">
-        <div class="svt-card featured">
-          <div class="svt-icon">✨</div>
-          <h3>Cosmetic Dentistry</h3>
-          <p>Veneers, whitening, bonding & smile design — transformations that look and feel completely natural.</p>
+        <div class="svt-card featured" onclick="go('services',null)">
+          <div class="svt-icon">🏠</div>
+          <h3>Roof Replacement</h3>
+          <p>Full removal and installation of premium shingles, metal, or slate roofing systems with a 25-year warranty.
+          </p>
           <div class="svt-arrow">→</div>
         </div>
         <div class="svt-card" onclick="go('services',null)">
-          <div class="svt-icon">🦷</div>
-          <h3>General Dentistry</h3>
-          <p>Check-ups, cleans, fillings, extractions and preventive care for the whole family including children.</p>
+          <div class="svt-icon">🛠️</div>
+          <h3>Emergency Repairs</h3>
+          <p>Rapid response for storm damage, leaks, and structural issues to prevent further property damage.</p>
           <div class="svt-arrow">→</div>
         </div>
         <div class="svt-card" onclick="go('services',null)">
-          <div class="svt-icon">😁</div>
-          <h3>Orthodontics</h3>
-          <p>Invisalign clear aligners and traditional braces to straighten teeth discreetly at any age.</p>
+          <div class="svt-icon">💧</div>
+          <h3>Gutters & Drainage</h3>
+          <p>High-performance gutter systems and leaf guards to effectively manage rainwater and protect your
+            foundation.</p>
           <div class="svt-arrow">→</div>
         </div>
         <div class="svt-card" onclick="go('services',null)">
-          <div class="svt-icon">🔩</div>
-          <h3>Dental Implants</h3>
-          <p>Permanent replacement teeth that look, feel, and function exactly like your natural teeth.</p>
+          <div class="svt-icon">🔍</div>
+          <h3>Roof Inspections</h3>
+          <p>Comprehensive 50-point diagnostic reports and maintenance plans to extend the life of your roof.</p>
           <div class="svt-arrow">→</div>
         </div>
       </div>
     </section>
 
     <!-- BEFORE / AFTER -->
-    <section class="sec ba-section">
-      <div class="chip">Real Patient Results</div>
-      <h2 class="sec-h">Smiles We've <em>Transformed</em></h2>
-      <p class="sec-p">Every smile is unique. These are just a few of the real transformations completed right here at
-        Lumina Dental Studio.</p>
+    <section class="sec ba-section" id="results">
+      <div class="chip">Project Showcases</div>
+      <h2 class="sec-h">Quality That <em>Lasts</em></h2>
+      <p class="sec-p">From structural leak repairs to aesthetic overhauls — see how we've transformed and protected
+        Melbourne homes.</p>
       <div class="ba-grid">
         <div class="ba-card">
           <div class="ba-imgs">
-            <img src="https://images.unsplash.com/photo-1643047632893-1c2c3e9d4d4e?w=300&q=80&auto=format&fit=crop"
-              alt="Before veneers">
-            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=300&q=80&auto=format&fit=crop"
-              alt="After veneers">
+            <img src="images/old_leaky_roof_before_1781260724064.png" alt="Before roof repair">
+            <img src="images/new_shingle_roof_after_1781260735782.png" alt="After roof repair">
             <div class="ba-divider"></div>
             <span class="ba-label-before">Before</span>
             <span class="ba-label-after">After</span>
           </div>
           <div class="ba-body">
-            <h4>Porcelain Veneer Makeover</h4>
-            <p>8 veneers over 2 visits — full smile transformation addressing colour, shape and alignment.</p>
-            <span class="ba-tag">Cosmetic · Veneers</span>
+            <h4>Full Shingle Restoration</h4>
+            <p>Complete removal of storm-damaged shingles and replacement with GAF Slate architectural shingles.</p>
+            <span class="ba-tag">Replacement · Architectural</span>
           </div>
         </div>
         <div class="ba-card">
           <div class="ba-imgs">
-            <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=300&q=80&auto=format&fit=crop"
-              alt="Before whitening">
-            <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=300&q=80&auto=format&fit=crop"
-              alt="After whitening">
+            <img src="images/before.png" alt="Old gutters">
+            <img src="images/gutter.png" alt="New gutters">
             <div class="ba-divider"></div>
             <span class="ba-label-before">Before</span>
             <span class="ba-label-after">After</span>
           </div>
           <div class="ba-body">
-            <h4>Zoom! Teeth Whitening</h4>
-            <p>Single in-chair session achieving up to 8 shades lighter with our Philips Zoom! system.</p>
-            <span class="ba-tag">Cosmetic · Whitening</span>
+            <h4>Gutter & Fascia Upgrade</h4>
+            <p>Installed high-flow seamless gutters and replaced rotted fascia boards for superior drainage.</p>
+            <span class="ba-tag">Gutters · Maintenance</span>
           </div>
         </div>
         <div class="ba-card">
           <div class="ba-imgs">
-            <img src="https://images.unsplash.com/photo-1514361892635-6b07e31e75f9?w=300&q=80&auto=format&fit=crop"
-              alt="Before Invisalign">
-            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=300&q=80&auto=format&fit=crop"
-              alt="After Invisalign">
+            <img src="images/before.png" alt="Before metal roof">
+            <img src="images/hero.png" alt="After metal roof">
             <div class="ba-divider"></div>
             <span class="ba-label-before">Before</span>
             <span class="ba-label-after">After</span>
           </div>
           <div class="ba-body">
-            <h4>Invisalign Clear Aligners</h4>
-            <p>14-month treatment to correct crowding and close gaps — completely invisible during treatment.</p>
-            <span class="ba-tag">Orthodontics · Invisalign</span>
+            <h4>Metal Roof Installation</h4>
+            <p>Upgraded a leaky tile roof to a modern, energy-efficient Standing Seam metal roofing system.</p>
+            <span class="ba-tag">Metal · Modern</span>
           </div>
         </div>
       </div>
@@ -2493,89 +2659,199 @@
 
     <!-- STATS -->
     <div class="stats-band">
-      <div class="sb-cell"><span class="sb-num">6,200+</span>
-        <div class="sb-lbl">Patients Treated</div>
+      <div class="sb-cell"><span class="sb-num">4,500+</span>
+        <div class="sb-lbl">Roofs Installed</div>
       </div>
-      <div class="sb-cell"><span class="sb-num">18 Yrs</span>
-        <div class="sb-lbl">In Practice</div>
+      <div class="sb-cell"><span class="sb-num">25 Yrs</span>
+        <div class="sb-lbl">Combined Experience</div>
       </div>
-      <div class="sb-cell"><span class="sb-num">98%</span>
-        <div class="sb-lbl">Patient Satisfaction</div>
+      <div class="sb-cell"><span class="sb-num">100%</span>
+        <div class="sb-lbl">Leak-Free Guarantee</div>
       </div>
       <div class="sb-cell"><span class="sb-num">4.9★</span>
-        <div class="sb-lbl">Google Reviews</div>
+        <div class="sb-lbl">Google Rating</div>
       </div>
     </div>
 
     <!-- TEAM -->
-    <section class="sec team-section">
-      <div class="chip">The Dentists</div>
-      <h2 class="sec-h">Skilled Practitioners.<br><em>Gentle Hands.</em></h2>
-      <p class="sec-p">Our dentists bring decades of combined experience across cosmetic, restorative, and preventive
-        dentistry.</p>
+    <section class="sec team-section" id="team">
+      <div class="chip">Our Leadership</div>
+      <h2 class="sec-h">Expert Craftsmen.<br><em>Dedicated Service.</em></h2>
+      <p class="sec-p">Our project managers and master roofers bring decades of experience to every job, ensuring safety
+        and precision.</p>
       <div class="team-grid">
         <div class="team-card">
           <div class="team-photo">
-            <img
-              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&auto=format&fit=crop&face=1"
-              alt="Dr Sarah Chen">
+            <img src="images/team_leader.png" alt="Mark Johnson">
             <div class="team-photo-overlay"></div>
           </div>
           <div class="team-info">
-            <h3>Dr Sarah Chen</h3>
-            <div class="team-role">Principal Dentist & Cosmetic Specialist</div>
+            <h3>Mark Johnson</h3>
+            <div class="team-role">Principal Project Manager</div>
             <div class="team-creds">
-              <span class="cred-badge">BDSc (Melbourne)</span>
-              <span class="cred-badge">MRACDS</span>
-              <span class="cred-badge">Invisalign Diamond</span>
+              <span class="cred-badge">Master Roofer Cert.</span>
+              <span class="cred-badge">Safety Gold Star</span>
+              <span class="cred-badge">20+ Years Exp.</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="Marcus Wilson">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>Marcus Wilson</h3>
+            <div class="team-role">Head of Installations</div>
+            <div class="team-creds">
+              <span class="cred-badge">Structural Engineer</span>
+              <span class="cred-badge">20+ Years Exp.</span>
             </div>
           </div>
         </div>
         <div class="team-card">
           <div class="team-photo">
             <img
-              src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80&auto=format&fit=crop&face=1"
-              alt="Dr Marcus Webb">
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="Aisha Miller">
             <div class="team-photo-overlay"></div>
           </div>
           <div class="team-info">
-            <h3>Dr Marcus Webb</h3>
-            <div class="team-role">Senior Dentist — Implants & Restorative</div>
+            <h3>Aisha Miller</h3>
+            <div class="team-role">Lead Damage Assessor</div>
             <div class="team-creds">
-              <span class="cred-badge">BDS (Adelaide)</span>
-              <span class="cred-badge">Grad Dip Implants</span>
+              <span class="cred-badge">Insurance Specialist</span>
+              <span class="cred-badge">12 Years Exp.</span>
             </div>
           </div>
         </div>
         <div class="team-card">
           <div class="team-photo">
             <img
-              src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80&auto=format&fit=crop&face=1"
-              alt="Dr Aisha Patel">
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="James Liu">
             <div class="team-photo-overlay"></div>
           </div>
           <div class="team-info">
-            <h3>Dr Aisha Patel</h3>
-            <div class="team-role">Dentist — General & Paediatric</div>
+            <h3>James Liu</h3>
+            <div class="team-role">Senior Estimator</div>
             <div class="team-creds">
-              <span class="cred-badge">BDSc (Monash)</span>
-              <span class="cred-badge">Paediatric Cert.</span>
+              <span class="cred-badge">Quantity Surveyor</span>
+              <span class="cred-badge">15+ Years Exp.</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="images/roofing_team_leader_1781260749308.png" alt="Sarah Miller">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>Sarah Miller</h3>
+            <div class="team-role">Senior Estimator</div>
+            <div class="team-creds">
+              <span class="cred-badge">Drone Certified</span>
+              <span class="cred-badge">12 Years Exp.</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1544717305-27a7ad515736?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="James O'Connor">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>James O'Connor</h3>
+            <div class="team-role">Operations Manager</div>
+            <div class="team-creds">
+              <span class="cred-badge">Logistics Pro</span>
+              <span class="cred-badge">15+ Years Exp.</span>
             </div>
           </div>
         </div>
         <div class="team-card">
           <div class="team-photo">
             <img
-              src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80&auto=format&fit=crop&face=1"
-              alt="Dr James Liu">
+              src="https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="David Chen">
             <div class="team-photo-overlay"></div>
           </div>
           <div class="team-info">
-            <h3>Dr James Liu</h3>
-            <div class="team-role">Orthodontist — Invisalign & Braces</div>
+            <h3>David Chen</h3>
+            <div class="team-role">Lead Safety Inspector</div>
             <div class="team-creds">
-              <span class="cred-badge">BDSc + MOrth</span>
-              <span class="cred-badge">FICD</span>
+              <span class="cred-badge">OSHA Certified</span>
+              <span class="cred-badge">10+ Years Exp.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPORT TEAM -->
+      <div class="chip" style="margin-top: 80px;">Support Team</div>
+      <h2 class="sec-h" style="margin-bottom: 16px;">Caring For Every<br><em>Detail.</em></h2>
+      <p class="sec-p" style="margin-bottom: 40px;">Our dedicated support team ensures every client receives
+        exceptional service from the first call to project completion.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="Emma Thompson">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>Emma Thompson</h3>
+            <div class="team-role">Client Relations Manager</div>
+            <div class="team-creds">
+              <span class="cred-badge">Customer Care</span>
+              <span class="cred-badge">10+ Years</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="Lisa Park">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>Lisa Park</h3>
+            <div class="team-role">Scheduling Coordinator</div>
+            <div class="team-creds">
+              <span class="cred-badge">Logistics</span>
+              <span class="cred-badge">8 Years</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=400&q=80&auto=format&fit=crop&face=1"
+              alt="Michael Rodriguez">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>Michael Rodriguez</h3>
+            <div class="team-role">Project Coordinator</div>
+            <div class="team-creds">
+              <span class="cred-badge">Operations</span>
+              <span class="cred-badge">15+ Years</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="images/team_leader.png" alt="Sophie Chen">
+            <div class="team-photo-overlay"></div>
+          </div>
+          <div class="team-info">
+            <h3>Sophie Chen</h3>
+            <div class="team-role">Office Manager</div>
+            <div class="team-creds">
+              <span class="cred-badge">Admin</span>
+              <span class="cred-badge">6 Years</span>
+              <span class="cred-badge">Customer Service</span>
             </div>
           </div>
         </div>
@@ -2583,128 +2859,138 @@
     </section>
 
     <!-- TESTIMONIALS -->
-    <section class="sec testi-section">
-      <div class="chip chip-dark">Patient Reviews</div>
-      <h2 class="sec-h sec-h-white">Real Words From Real<br><em>Patients</em></h2>
-      <p class="sec-p sec-p-light">We let our patients' experiences do the talking.</p>
+    <section class="sec testi-section" id="reviews">
+      <div class="chip chip-dark">Customer Reviews</div>
+      <h2 class="sec-h sec-h-white">What Our Clients<br><em>Say</em></h2>
+      <p class="sec-p sec-p-light">Trusted by thousands of home and business owners across Victoria.</p>
       <div class="testi-grid">
         <div class="testi-card">
           <div class="testi-top">
             <div class="testi-av a">KM</div>
             <div>
               <div class="testi-name">Karen M.</div>
-              <div class="testi-meta">Porcelain Veneers · Toorak</div>
+              <div class="testi-meta">Tarping & Repair · Toorak</div>
             </div>
           </div>
           <div class="testi-stars">★★★★★</div>
-          <p>"I was self-conscious about my smile for 15 years. Dr Chen created the most natural-looking veneers — my
-            friends didn't even notice I'd had work done, they just kept saying how great I looked. Genuinely
-            life-changing."</p>
+          <p>"I had a major leak during the last storm. Apex was there within 4 hours to tarp the roof and had it fully
+            repaired by the next afternoon. Their speed and professionalism saved my living room ceiling!"</p>
         </div>
         <div class="testi-card">
           <div class="testi-top">
             <div class="testi-av b">TN</div>
             <div>
               <div class="testi-name">Tom N.</div>
-              <div class="testi-meta">Dental Implant · Hawthorn</div>
+              <div class="testi-meta">Colorbond Upgrade · Hawthorn</div>
             </div>
           </div>
           <div class="testi-stars">★★★★★</div>
-          <p>"Dr Webb fitted my implant seamlessly. I was terrified of the procedure but he made me feel completely at
-            ease. The implant is indistinguishable from my natural teeth. Two years later and zero issues. Best dental
-            decision I've ever made."</p>
+          <p>"Replaced my 30-year-old tile roof with colorbond metal. The team was clean, fast, and the finish is
+            absolutely stunning. My energy bills have actually dropped because of the new insulation. Highly recommend!"
+          </p>
         </div>
         <div class="testi-card">
           <div class="testi-top">
             <div class="testi-av c">SL</div>
             <div>
               <div class="testi-name">Sophie L.</div>
-              <div class="testi-meta">Invisalign · South Yarra</div>
+              <div class="testi-meta">New GAF Roof · South Yarra</div>
             </div>
           </div>
           <div class="testi-stars">★★★★★</div>
-          <p>"Dr Liu's Invisalign treatment took 13 months and the result is perfect. The aligners were so discreet
-            nobody at work noticed I was having treatment. The whole team at Lumina is warm, professional and genuinely
-            caring."</p>
+          <p>"The best roofing experience I've had. Transparent pricing, no hidden fees, and they used high-quality GAF
+            shingles. The cleanup was so thorough you couldn't even tell they were here. 5 stars!"</p>
+        </div>
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-av f">JL</div>
+            <div>
+              <div class="testi-name">Jason L.</div>
+              <div class="testi-meta">Metal Roof · Prahran</div>
+            </div>
+          </div>
+          <div class="testi-stars">★★★★★</div>
+          <p>"The drone surveying tech they use is incredible. I got a full breakdown of the damage within an hour of
+            the inspection. Professional, modern, and very transparent pricing."</p>
         </div>
         <div class="testi-card">
           <div class="testi-top">
             <div class="testi-av d">RC</div>
             <div>
               <div class="testi-name">Ryan & Claire</div>
-              <div class="testi-meta">Family Patients · Richmond</div>
+              <div class="testi-meta">Commercial Roof · Richmond</div>
             </div>
           </div>
           <div class="testi-stars">★★★★★</div>
-          <p>"We bring our whole family — three kids included. Dr Aisha is incredible with the children, they actually
-            look forward to coming. Having one practice for everyone makes life so much easier."</p>
+          <p>"We've trusted Apex with our commercial properties for years. Their team is reliable, safe, and always
+            delivers
+            quality workmanship that stands the test of time."</p>
         </div>
         <div class="testi-card">
           <div class="testi-top">
             <div class="testi-av e">PW</div>
             <div>
               <div class="testi-name">Patricia W.</div>
-              <div class="testi-meta">Zoom! Whitening · Carlton</div>
+              <div class="testi-meta">Drone Inspection · Carlton</div>
             </div>
           </div>
           <div class="testi-stars">★★★★★</div>
-          <p>"The Zoom! whitening gave me incredible results in just one appointment. I was sceptical about in-chair
-            whitening but the difference was genuinely dramatic. The clinic itself is stunning — it feels more like a
-            spa than a dentist."</p>
+          <p>"The drone inspection gave me so much peace of mind. I could see the high-def photos of the damage myself
+            and the repair plan was clear and transparent. Exceptional tech and service!"</p>
         </div>
         <div class="testi-card">
           <div class="testi-top">
             <div class="testi-av f">ML</div>
             <div>
               <div class="testi-name">Michael L.</div>
-              <div class="testi-meta">Emergency Patient · Melbourne CBD</div>
+              <div class="testi-meta">Emergency Repair · Melbourne CBD</div>
             </div>
           </div>
           <div class="testi-stars">★★★★★</div>
-          <p>"I chipped a tooth badly on a Friday afternoon and Lumina fit me in the same day. The repair was flawless
-            and the team treated me like a long-term patient even though I'd never been before. I'm now a regular."</p>
+          <p>"I had a major puncture from a fallen branch on a Friday afternoon and Apex fit me in the same day. The
+            repair was flawless and they treated me like a long-term customer even though I'd never called before. Truly
+            professional."</p>
         </div>
       </div>
     </section>
 
-    <!-- SPLIT — CLINIC IMAGE + HEALTH FUND -->
+    <!-- SPLIT — ROOFING IMAGE + INSURANCE DIRECT BILLING -->
     <div class="split">
       <div class="split-img">
-        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80&auto=format&fit=crop"
-          alt="Lumina Dental Studio">
+        <img src="images/repair.png" alt="Apex Roofing Specialists">
       </div>
       <div class="split-body" style="background:var(--white)">
-        <div class="chip">Accessible Care</div>
-        <h2 class="sec-h">We Accept All Major<br>Health <em>Funds</em></h2>
-        <p class="sec-p">No-gap check-ups available with most health funds. We process HICAPS on the spot — you only pay
-          the difference, if any.</p>
+        <div class="chip">Peace of Mind</div>
+        <h2 class="sec-h">We Work With All Major<br>Insurers <em>Directly</em></h2>
+        <p class="sec-p">We handle the paperwork and coordinate with your insurance provider to ensure a smooth,
+          stress-free restoration process after storm or fire damage.</p>
         <div class="feature-list">
           <div class="fi">
-            <div class="fi-icon">💳</div>
+            <div class="fi-icon">📄</div>
             <div class="fi-body">
-              <h4>HICAPS On-Site</h4>
-              <p>Instant health fund processing — no waiting for rebates.</p>
+              <h4>Direct Billing</h4>
+              <p>We work directly with most Australian insurance providers.</p>
             </div>
           </div>
           <div class="fi">
-            <div class="fi-icon">🏥</div>
+            <div class="fi-icon">🏠</div>
             <div class="fi-body">
-              <h4>DVA & Child Dental Benefits</h4>
-              <p>We accept DVA and Medicare's Child Dental Benefits Schedule (CDBS) for eligible patients.</p>
+              <h4>Heritage Certified</h4>
+              <p>Approved contractors for heritage and historical property restorations.</p>
             </div>
           </div>
           <div class="fi">
             <div class="fi-icon">💰</div>
             <div class="fi-body">
-              <h4>Flexible Payment Plans</h4>
-              <p>Zip Pay, AfterPay Dental and interest-free payment plans available on all major treatments.</p>
+              <h4>Flexible Finance</h4>
+              <p>Interest-free payment plans and low-interest options for major structural projects.</p>
             </div>
           </div>
           <div class="fi">
             <div class="fi-icon">📋</div>
             <div class="fi-body">
-              <h4>Transparent Pricing</h4>
-              <p>We provide written treatment plans with full cost breakdowns before any procedure begins.</p>
+              <h4>Detailed Reporting</h4>
+              <p>Comprehensive damage reports including high-def drone footage for claim support.</p>
             </div>
           </div>
         </div>
@@ -2714,52 +3000,52 @@
     <footer>
       <div class="foot-grid">
         <div>
-          <div class="foot-logo-name">Lumina Dental Studio</div>
-          <div class="foot-logo-sub">Melbourne · Est. 2006</div>
-          <div class="foot-desc">A boutique dental clinic in the heart of Melbourne CBD, delivering advanced cosmetic,
-            restorative and general dentistry for the whole family. AHPRA registered. ADA member practice.</div>
+          <div class="foot-logo-name">Apex Roofing Specialists</div>
+          <div class="foot-logo-sub">Melbourne · Est. 2000</div>
+          <div class="foot-desc">Premier roofing and restoration services across Melbourne. GAF Master Elite Contractor.
+            Licensed, insured, and dedicated to protecting your home with superior craftsmanship.</div>
           <div class="foot-badges">
-            <span class="fbadge">ADA Member</span>
-            <span class="fbadge">AHPRA Registered</span>
-            <span class="fbadge">Invisalign Diamond</span>
-            <span class="fbadge">HICAPS Provider</span>
+            <span class="fbadge">GAF Master Elite</span>
+            <span class="fbadge">Licensed Builder</span>
+            <span class="fbadge">WorkSafe Approved</span>
+            <span class="fbadge">25-Year Warranty</span>
           </div>
         </div>
         <div class="foot-col">
-          <h4>Treatments</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="#">Cosmetic Dentistry</a></li>
-            <li><a href="#">Dental Implants</a></li>
-            <li><a href="#">Invisalign</a></li>
-            <li><a href="#">Teeth Whitening</a></li>
-            <li><a href="#">General Dentistry</a></li>
-            <li><a href="#">Paediatric Dentistry</a></li>
+            <li><a href="#">Roof Replacement</a></li>
+            <li><a href="#">Emergency Repairs</a></li>
+            <li><a href="#">Gutters & Downpipes</a></li>
+            <li><a href="#">Metal Roofing</a></li>
+            <li><a href="#">Roof Restoration</a></li>
+            <li><a href="#">Commercial Roofing</a></li>
           </ul>
         </div>
         <div class="foot-col">
-          <h4>The Clinic</h4>
+          <h4>The Company</h4>
           <ul>
-            <li><a href="#">About Lumina</a></li>
-            <li><a href="#">Our Dentists</a></li>
-            <li><a href="#">Why Choose Us</a></li>
-            <li><a href="#">Patient Reviews</a></li>
-            <li><a href="#">Health Funds</a></li>
+            <li><a href="#">About Apex</a></li>
+            <li><a href="#">Our Team</a></li>
+            <li><a href="#">The Apex Edge</a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Free Quote</a></li>
           </ul>
         </div>
         <div class="foot-col">
           <h4>Contact</h4>
           <ul>
-            <li>Level 2, 188 Collins Street<br>Melbourne VIC 3000</li>
+            <li>12 Apex Plaza, Collins Street<br>Melbourne VIC 3000</li>
             <li><a href="tel:+61391102200">(03) 9110 2200</a></li>
-            <li><a href="#">hello@luminadental.com.au</a></li>
-            <li>Mon–Fri: 8am – 6pm</li>
-            <li>Sat: 9am – 2pm</li>
-            <li>Emergency: 7 days</li>
+            <li><a href="#">hello@apexroofing.com.au</a></li>
+            <li>Mon–Fri: 7am – 6pm</li>
+            <li>Sat: 8am – 4pm</li>
+            <li>Emergency: 24/7</li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <p>© 2025 Lumina Dental Studio Pty Ltd. All rights reserved. AHPRA Provider No. DEN0001184622.</p>
+        <p>© 2025 Apex Roofing Specialists Pty Ltd. All rights reserved. VIC Lic No. BL1029384.</p>
         <div class="foot-legal"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Accessibility</a></div>
       </div>
     </footer>
@@ -2770,84 +3056,85 @@
   <!-- ════════════════════════ WHY CHOOSE US ════════════════════════ -->
   <div id="whypick" class="page">
     <div class="wp-hero">
-      <div class="chip chip-dark">Why Lumina</div>
-      <h2 class="sec-h sec-h-white">A Dental Experience<br>You'll Actually <em>Look Forward To</em></h2>
-      <p class="sec-p sec-p-light" style="margin-top:14px;">We know most people don't love going to the dentist. We've
-        built our entire practice around changing that — and it shows in our 4.9-star rating from over 380 patients.</p>
+      <div class="chip chip-dark">The Apex Edge</div>
+      <h2 class="sec-h sec-h-white">Roofing Built To Last<br><em>Decades, Not Years</em></h2>
+      <p class="sec-p sec-p-light" style="margin-top:14px;">We combine advanced structural engineering with premium
+        materials to provide the most robust roofing solutions in Melbourne. Our 100% satisfaction guarantee is backed
+        by our status as a GAF Master Elite contractor.</p>
     </div>
 
     <div class="sec sec-ivory" style="background:var(--ivory);padding-top:56px;padding-bottom:56px;">
       <div class="reasons-grid">
         <div class="reason-card">
-          <div class="r-icon-wrap">🏅</div>
+          <div class="r-icon-wrap">🛡️</div>
           <div class="r-body">
-            <h3>AHPRA Registered & ADA Member Practice</h3>
-            <p>All our dentists are registered with the Australian Health Practitioner Regulation Agency (AHPRA). Lumina
-              is a proud member of the Australian Dental Association — meaning we adhere to the highest standards of
-              clinical practice and professional ethics.</p>
+            <h3>GAF Master Elite® Certified</h3>
+            <p>Only 2% of roofing contractors in North America (and even fewer in Australia) achieve this status. It
+              means we're factory-certified, fully insured, and have a proven reputation for quality in the local
+              community. It also allows us to offer the strongest warranties in the industry.</p>
           </div>
         </div>
         <div class="reason-card">
-          <div class="r-icon-wrap">😌</div>
+          <div class="r-icon-wrap">🔍</div>
           <div class="r-body">
-            <h3>Anxiety-Free, Gentle Dentistry</h3>
-            <p>Dental anxiety affects over 1 in 6 Australians. Every aspect of our practice — from our calm, spa-like
-              environment to our communication style and sedation options — is designed to make nervous patients feel
-              completely safe. We never rush, we always explain, and we always listen.</p>
+            <h3>Drone-Powered Inspections</h3>
+            <p>We use high-resolution thermal drones to inspect your roof safely and thoroughly. This allows us to spot
+              trapped moisture, structural weaknesses, and heat loss that the human eye might miss — all without setting
+              a single ladder on your property during the initial quote.</p>
           </div>
         </div>
         <div class="reason-card">
-          <div class="r-icon-wrap">🔬</div>
+          <div class="r-icon-wrap">🏗️</div>
           <div class="r-body">
-            <h3>Advanced Technology — Better Outcomes</h3>
-            <p>We invest in technology that improves your treatment: digital X-rays (90% less radiation than
-              traditional), intraoral cameras for real-time diagnosis, CBCT 3D scanning for implant planning, and
-              same-day CAD/CAM ceramic crowns using our CEREC machine — no temporary crowns, no second visit.</p>
+            <h3>Advanced Structural Materials</h3>
+            <p>We don't just 'slap on shingles'. We install a complete roofing system including advanced underlayments,
+              ice and water shields, and ridge ventilation. We use premium Colorbond® steel or GAF architectural
+              shingles designed to withstand the harsh Australian climate.</p>
           </div>
         </div>
         <div class="reason-card">
           <div class="r-icon-wrap">💰</div>
           <div class="r-body">
-            <h3>No Hidden Costs — Transparent Treatment Plans</h3>
-            <p>Before any treatment begins, you receive a written treatment plan with a full itemised cost breakdown. We
-              process HICAPS on the spot and offer flexible payment plans. The price we quote is the price you pay — no
-              surprise fees after treatment.</p>
+            <h3>Transparent, Fixed-Price Quotes</h3>
+            <p>Before any work begins, you receive a comprehensive digital quote with a fixed price. No surprise 'extra
+              materials' fees halfway through the project. We offer flexible, interest-free payment plans through Zip
+              and provide full insurance documentation upfront.</p>
           </div>
         </div>
         <div class="reason-card">
-          <div class="r-icon-wrap">👨‍👩‍👧</div>
+          <div class="r-icon-wrap">🏠</div>
           <div class="r-body">
-            <h3>The Whole Family Under One Roof</h3>
-            <p>From toddlers to grandparents, we treat every member of your family. Our paediatric dentist Dr Patel is
-              specially trained to make children's visits positive and fear-free — building healthy dental habits from
-              the first visit. Family-block appointments available on Saturdays.</p>
+            <h3>Residential & Commercial Expertise</h3>
+            <p>From heritage home restorations to large-scale industrial warehouses, our crew handles projects of all
+              sizes. We have dedicated teams for metal roofing, tile-to-metal conversions, and specialized guttering
+              systems, ensuring you get the right expert for your specific roof type.</p>
           </div>
         </div>
         <div class="reason-card">
           <div class="r-icon-wrap">🚨</div>
           <div class="r-body">
-            <h3>Same-Day Emergency Appointments</h3>
-            <p>Dental emergencies don't wait for a convenient appointment slot. We hold same-day spots every weekday for
-              pain, trauma, broken teeth and lost restorations. Call us before 10am and we will see you the same day.
-              After-hours emergency triage available by phone 7 days.</p>
+            <h3>24/7 Emergency Storm Response</h3>
+            <p>Storm damage doesn't happen on a schedule. Our emergency crew is on standby 24/7 to provide rapid tarping
+              and temporary repairs to protect your home's interior from water damage until permanent repairs can be
+              scheduled.</p>
           </div>
         </div>
         <div class="reason-card">
           <div class="r-icon-wrap">✨</div>
           <div class="r-body">
-            <h3>Award-Winning Cosmetic Results</h3>
-            <p>Dr Chen is a recognised cosmetic dentistry specialist with advanced training at the prestigious AACD in
-              the US. Our cosmetic outcomes are held to the standard of leading international clinics — with results
-              that are indistinguishable from your natural teeth and built to last decades.</p>
+            <h3>Pristine Cleanup Guarantee</h3>
+            <p>A roofing project shouldn't leave your garden in ruins. We use high-powered magnetic sweeps to find every
+              single nail and debris catchers to protect your landscaping. We guarantee your property will be cleaner
+              when we leave than it was when we arrived.</p>
           </div>
         </div>
         <div class="reason-card">
-          <div class="r-icon-wrap">🌿</div>
+          <div class="r-icon-wrap">♻️</div>
           <div class="r-body">
-            <h3>Sustainable, Eco-Conscious Practice</h3>
-            <p>Lumina is a certified eco-friendly dental practice — we use digital records, biodegradable disposables, a
-              filtered water recycling system, and energy-efficient LED operatory lighting throughout. We believe being
-              kind to patients and kind to the planet aren't mutually exclusive.</p>
+            <h3>Eco-Friendly Shingle Recycling</h3>
+            <p>We're committed to reducing landfill waste. Apex is one of the only contractors in Melbourne that
+              recycles old asphalt shingles, which are then processed into road paving materials. We also install
+              energy-efficient roofing systems that can lower your cooling costs by up to 15%.</p>
           </div>
         </div>
       </div>
@@ -2857,69 +3144,69 @@
       <div>
         <h3>Our Credentials & Accreditations</h3>
         <div class="accred-badges">
-          <div class="accred-b">🏅 ADA Member Practice</div>
-          <div class="accred-b">✅ AHPRA Registered</div>
-          <div class="accred-b">💎 Invisalign Diamond Provider</div>
-          <div class="accred-b">🔬 CEREC Same-Day Crowns</div>
-          <div class="accred-b">💳 HICAPS Provider</div>
-          <div class="accred-b">🌿 Eco-Dental Certified</div>
-          <div class="accred-b">👶 Child Dental Benefits Scheme</div>
-          <div class="accred-b">🇦🇺 DVA Approved</div>
+          <div class="accred-b">🏅 GAF Master Elite Contractor</div>
+          <div class="accred-b">✅ Licensed & Fully Insured</div>
+          <div class="accred-b">🛡️ 25-Year Labor Warranty</div>
+          <div class="accred-b">🔍 Registered Structural Inspectors</div>
+          <div class="accred-b">💳 Interest-Free Finance</div>
+          <div class="accred-b">♻️ Eco-Friendly Disposal Certified</div>
         </div>
       </div>
       <div style="text-align:right;">
-        <div style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--teal);line-height:1;">4.9
+        <div style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--accent);line-height:1;">
+          4.9
           ★</div>
         <div style="color:var(--muted);font-size:0.82rem;margin-top:4px;">Based on 382 Google Reviews</div>
-        <button class="btn-teal" style="margin-top:16px;" onclick="go('booking',null)">Book Online</button>
+        <button class="btn-teal" style="background:var(--primary);color:white;margin-top:16px;"
+          onclick="go('booking',null)">Book Online</button>
       </div>
     </div>
 
     <div class="stats-band">
-      <div class="sb-cell"><span class="sb-num">6,200+</span>
-        <div class="sb-lbl">Patients Treated</div>
+      <div class="sb-cell"><span class="sb-num">4,500+</span>
+        <div class="sb-lbl">Roofs Installed</div>
       </div>
-      <div class="sb-cell"><span class="sb-num">18 Yrs</span>
-        <div class="sb-lbl">In Practice</div>
+      <div class="sb-cell"><span class="sb-num">25 Yrs</span>
+        <div class="sb-lbl">Combined Experience</div>
       </div>
-      <div class="sb-cell"><span class="sb-num">Same Day</span>
-        <div class="sb-lbl">Emergency Appointments</div>
+      <div class="sb-cell"><span class="sb-num">100%</span>
+        <div class="sb-lbl">Leak-Free Guarantee</div>
       </div>
-      <div class="sb-cell"><span class="sb-num">0 Gap</span>
-        <div class="sb-lbl">Check-ups (Most Funds)</div>
+      <div class="sb-cell"><span class="sb-num">4.9★</span>
+        <div class="sb-lbl">Google Rating (382 Reviews)</div>
       </div>
     </div>
 
     <div class="guarantee-wrap">
       <div>
         <h2>Not Happy? We'll Make It Right — 100% Satisfaction Guarantee.</h2>
-        <p>We stand behind every treatment we perform. If you're not satisfied with the outcome for any clinical reason,
-          we'll re-treat at no charge within 12 months.</p>
+        <p>We stand behind every structural project we perform. If you're not satisfied with the quality for any
+          structural reason, we'll return to site at no charge for the first 24 months.</p>
       </div>
-      <button class="btn-white" onclick="go('booking',null)" style="flex-shrink:0;">Book Your Visit</button>
+      <button class="btn-white" onclick="go('booking',null)" style="flex-shrink:0;">Get Your Free Quote</button>
     </div>
 
     <footer>
       <div class="foot-grid">
         <div>
-          <div class="foot-logo-name">Lumina Dental Studio</div>
-          <div class="foot-logo-sub">Melbourne · Est. 2006</div>
-          <div class="foot-desc">Advanced cosmetic & general dentistry. Collins Street, Melbourne VIC.</div>
+          <div class="foot-logo-name">Apex Roofing Specialists</div>
+          <div class="foot-logo-sub">Melbourne · Est. 2000</div>
+          <div class="foot-desc">Premier roofing and restoration services. GAF Master Elite Contractor.</div>
         </div>
         <div class="foot-col">
-          <h4>Treatments</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="#">Cosmetic</a></li>
-            <li><a href="#">Implants</a></li>
-            <li><a href="#">Invisalign</a></li>
-            <li><a href="#">Whitening</a></li>
+            <li><a href="#">Replacement</a></li>
+            <li><a href="#">Repairs</a></li>
+            <li><a href="#">Gutters</a></li>
+            <li><a href="#">Inspection</a></li>
           </ul>
         </div>
         <div class="foot-col">
-          <h4>Clinic</h4>
+          <h4>Company</h4>
           <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Team</a></li>
+            <li><a href="#">About Apex</a></li>
+            <li><a href="#">The Team</a></li>
             <li><a href="#">Reviews</a></li>
           </ul>
         </div>
@@ -2932,7 +3219,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <p>© 2025 Lumina Dental Studio. All rights reserved.</p>
+        <p>© 2025 Apex Roofing Specialists. All rights reserved.</p>
         <div class="foot-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
       </div>
     </footer>
@@ -2944,142 +3231,170 @@
   <div id="services" class="page">
 
     <div class="services-hero-pg">
-      <div class="chip">Full Treatment Menu</div>
-      <h2 class="sec-h">Every Smile Treatment,<br><em>Under One Roof</em></h2>
-      <p class="sec-p">Lumina offers the full spectrum of dental care — from preventive check-ups to complete cosmetic
-        smile makeovers. Everything you need, from dentists you trust.</p>
+      <div class="chip">Full Service Menu</div>
+      <h2 class="sec-h">Quality Roofing Services,<br><em>For Every Property</em></h2>
+      <p class="sec-p">Apex Roofing offers a complete range of services — from residential shingle replacements to
+        large-scale commercial metal roofing and emergency structural repairs.</p>
     </div>
 
     <div class="services-main">
 
-      <!-- COSMETIC -->
+      <!-- RESIDENTIAL -->
       <div class="svc-category">
-        <div class="svc-cat-label"><span>Cosmetic Dentistry</span>
+        <div class="svc-cat-label"><span>Residential Roofing</span>
           <div class="svc-cat-line"></div>
         </div>
         <div class="svc-items-grid">
           <div class="svc-item">
-            <span class="svc-item-icon">🪟</span>
-            <h3>Porcelain Veneers</h3>
-            <p>Ultra-thin ceramic shells bonded to the front of teeth to correct colour, shape, size and alignment.
-              Natural-looking, long-lasting, and colour-stable.</p>
-            <div class="svc-item-price">From $1,200 per tooth</div>
+            <span class="svc-item-icon">🏘️</span>
+            <h3>Full Roof Replacement</h3>
+            <p>Comprehensive tear-off and replacement with GAF architectural shingles or Colorbond metal. Includes a
+              25-year workmanship warranty.</p>
+            <div class="svc-item-price">From $8,500</div>
           </div>
           <div class="svc-item">
-            <span class="svc-item-icon">✨</span>
-            <h3>Zoom! Teeth Whitening</h3>
-            <p>In-chair Philips Zoom! whitening achieves up to 8 shades lighter in a single 60-minute appointment.
-              Take-home trays also available.</p>
-            <div class="svc-item-price">In-chair from $595</div>
+            <span class="svc-item-icon">🛠️</span>
+            <h3>Leak Investigation & Repair</h3>
+            <p>Thermal drone imaging and structural assessment to locate and permanently fix stubborn leaks and water
+              damage.</p>
+            <div class="svc-item-price">From $295</div>
           </div>
           <div class="svc-item">
-            <span class="svc-item-icon">🎨</span>
-            <h3>Composite Bonding</h3>
-            <p>Tooth-coloured resin applied and sculpted directly onto teeth to repair chips, close gaps or reshape —
-              often completed in a single visit with no drilling.</p>
-            <div class="svc-item-price">From $295 per tooth</div>
+            <span class="svc-item-icon">💧</span>
+            <h3>Seamless Gutter Systems</h3>
+            <p>Continuous aluminum or copper gutters custom-fitted on-site. Superior drainage to protect your home's
+              foundation.</p>
+            <div class="svc-item-price">From $15 per linear ft</div>
           </div>
-          <div class="svc-item">
-            <span class="svc-item-icon">😁</span>
-            <h3>Smile Makeover</h3>
-            <p>A fully customised treatment plan combining multiple cosmetic treatments — veneers, whitening,
-              contouring, bonding — designed around your face, skin tone and goals.</p>
-            <div class="svc-item-price">Consultation from $150</div>
-          </div>
-          <div class="svc-item">
-            <span class="svc-item-icon">🦷</span>
-            <h3>Gum Contouring</h3>
-            <p>Laser reshaping of the gum line to correct a 'gummy smile' or uneven gums — creating a more balanced,
-              symmetrical appearance with minimal recovery time.</p>
-            <div class="svc-item-price">From $450 per arch</div>
-          </div>
-          <div class="svc-item">
-            <span class="svc-item-icon">👑</span>
-            <h3>CEREC Same-Day Crowns</h3>
-            <p>Digital scanning, milling and fitting of a ceramic crown in a single appointment — no temporary crown, no
-              second visit. Precision-fit and aesthetic results.</p>
-            <div class="svc-item-price">From $1,800</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- GENERAL -->
-      <div class="svc-category">
-        <div class="svc-cat-label"><span>General & Preventive</span>
-          <div class="svc-cat-line"></div>
-        </div>
-        <div class="svc-items-grid">
           <div class="svc-item">
             <span class="svc-item-icon">🔍</span>
-            <h3>Check-up & Clean</h3>
-            <p>Comprehensive examination, digital X-rays, professional scale and clean, and personalised oral hygiene
-              advice. No-gap with most health funds.</p>
-            <div class="svc-item-price">No-gap most funds</div>
+            <h3>50-Point Roof Audit</h3>
+            <p>Complete diagnostic report on the health of your shingles, flashing, gutters, and ventilation. Essential
+              for home sales.</p>
+            <div class="svc-item-price">Fixed price $250</div>
           </div>
           <div class="svc-item">
-            <span class="svc-item-icon">🛡️</span>
-            <h3>White Fillings</h3>
-            <p>Tooth-coloured composite resin fillings that restore decayed teeth to their natural appearance and
-              strength. We don't use amalgam (silver) fillings.</p>
-            <div class="svc-item-price">From $185 per filling</div>
-          </div>
-          <div class="svc-item">
-            <span class="svc-item-icon">😴</span>
-            <h3>Night Guards & Splints</h3>
-            <p>Custom-made occlusal splints for teeth grinding (bruxism) and TMJ pain — protecting your teeth and
-              reducing jaw discomfort.</p>
-            <div class="svc-item-price">From $450</div>
-          </div>
-          <div class="svc-item">
-            <span class="svc-item-icon">🧒</span>
-            <h3>Children's Dentistry</h3>
-            <p>Gentle, fun dental care for children of all ages. Our paediatric dentist makes every visit positive —
-              fissure sealants, fluoride treatments and mouthguards included.</p>
-            <div class="svc-item-price">CDBS Eligible</div>
-          </div>
-          <div class="svc-item">
-            <span class="svc-item-icon">🚨</span>
-            <h3>Emergency Dentistry</h3>
-            <p>Same-day appointments for toothache, broken teeth, lost fillings, knocked-out teeth, and oral infections.
-              Call before 10am for same-day access.</p>
-            <div class="svc-item-price">Same-day available</div>
+            <span class="svc-item-icon">🏠</span>
+            <h3>Fascia & Soffit Repair</h3>
+            <p>Replacement of rotted wood or damaged aluminum/PVC fascia and soffits to ensure proper attic ventilation
+              and curb appeal.</p>
+            <div class="svc-item-price">From $45 per section</div>
           </div>
           <div class="svc-item">
             <span class="svc-item-icon">🌬️</span>
-            <h3>Root Canal Treatment</h3>
-            <p>Pain-free root canal therapy using rotary instruments and apex locators. We save teeth that other clinics
-              may recommend extracting. Single-visit options available.</p>
-            <div class="svc-item-price">From $950</div>
+            <h3>Attic Ventilation Setup</h3>
+            <p>Installation of ridge vents, solar fans, and baffles to reduce energy costs and extend your roof's
+              lifespan.</p>
+            <div class="svc-item-price">From $800</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">🚿</span>
+            <h3>Skylight Replacement</h3>
+            <p>Removing old, leaking skylights and installing modern Velux energy-efficient units with flashing kits.
+            </p>
+            <div class="svc-item-price">From $1,200 per unit</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">🧹</span>
+            <h3>Roof Cleaning & Treatment</h3>
+            <p>Deep cleaning of moss, algae, and lichen using eco-friendly solutions to restore your roof's original
+              look.</p>
+            <div class="svc-item-price">From $450</div>
           </div>
         </div>
       </div>
 
-      <!-- ORTHODONTICS & IMPLANTS -->
+      <!-- COMMERCIAL & INDUSTRIAL -->
       <div class="svc-category">
-        <div class="svc-cat-label"><span>Orthodontics & Implants</span>
+        <div class="svc-cat-label"><span>Commercial & Industrial</span>
           <div class="svc-cat-line"></div>
         </div>
         <div class="svc-items-grid">
           <div class="svc-item">
-            <span class="svc-item-icon">🔲</span>
-            <h3>Invisalign Clear Aligners</h3>
-            <p>The world's leading clear aligner system. Dr Liu is a certified Diamond-level Invisalign provider —
-              treating simple crowding to complex cases with precision.</p>
-            <div class="svc-item-price">From $3,500 full treatment</div>
+            <span class="svc-item-icon">🏢</span>
+            <h3>Flat Roof Membrane</h3>
+            <p>High-performance TPO and EPDM membrane systems for commercial flat roofs. Heat-welded seams for ultimate
+              waterproofing.</p>
+            <div class="svc-item-price">Commercial Quote Required</div>
           </div>
           <div class="svc-item">
-            <span class="svc-item-icon">🔩</span>
-            <h3>Single Dental Implants</h3>
-            <p>A titanium implant and porcelain crown that replaces a missing tooth permanently — indistinguishable from
-              your natural teeth, with no impact on adjacent teeth.</p>
-            <div class="svc-item-price">From $4,200 complete</div>
+            <span class="svc-item-icon">🏭</span>
+            <h3>Industrial Cladding</h3>
+            <p>Large-scale metal wall cladding and roofing for warehouses and factories. Durable, energy-efficient
+              solutions.</p>
+            <div class="svc-item-price">Project Based Pricing</div>
           </div>
           <div class="svc-item">
-            <span class="svc-item-icon">🦷</span>
-            <h3>All-on-4 Implants</h3>
-            <p>A full arch of permanent teeth supported by just four implants — often completed in a single surgical
-              day. A life-changing solution for denture wearers.</p>
-            <div class="svc-item-price">Consultation required</div>
+            <span class="svc-item-icon">🛡️</span>
+            <h3>Roof Coating & Restoration</h3>
+            <p>Liquid-applied silicone coatings that extend the life of existing commercial roofs by 20+ years without a
+              full tear-off.</p>
+            <div class="svc-item-price">From $3.50 per sq ft</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">👷</span>
+            <h3>Scheduled Maintenance</h3>
+            <p>Bi-annual inspections and cleaning for commercial properties to ensure warranty compliance and longevity.
+            </p>
+            <div class="svc-item-price">Annual Plans Available</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIALTY MATERIALS -->
+      <div class="svc-category">
+        <div class="svc-cat-label"><span>Specialty Materials</span>
+          <div class="svc-cat-line"></div>
+        </div>
+        <div class="svc-items-grid">
+          <div class="svc-item">
+            <span class="svc-item-icon">🧱</span>
+            <h3>Heritage Slate Roofing</h3>
+            <p>Authentic slate installation and historical restoration for heritage homes. Expert craftsmanship with
+              imported Spanish or Welsh slate.</p>
+            <div class="svc-item-price">From $120 per sqm</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">🏘️</span>
+            <h3>Architectural Shingles</h3>
+            <p>Multi-layered GAF shingles offering depth, character, and superior wind resistance. Available in a wide
+              variety of designer colors.</p>
+            <div class="svc-item-price">Premium Option</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">☀️</span>
+            <h3>Solar Integration</h3>
+            <p>Roof-mounted solar systems integrated during new installations for maximum efficiency and aesthetic
+              appeal. Battery storage compatible.</p>
+            <div class="svc-item-price">Energy Efficient</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNOLOGY & INNOVATION -->
+      <div class="svc-category">
+        <div class="svc-cat-label"><span>Technology & Innovation</span>
+          <div class="svc-cat-line"></div>
+        </div>
+        <div class="svc-items-grid">
+          <div class="svc-item">
+            <span class="svc-item-icon">🚁</span>
+            <h3>Drone Roof Mapping</h3>
+            <p>4K drone surveys for precise measurements and detailed structural analysis. Faster, safer, and 100%
+              accurate quotes.</p>
+            <div class="svc-item-price">Free with Quotes</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">🌡️</span>
+            <h3>Thermal Heat Mapping</h3>
+            <p>Infrared cameras to detect hidden moisture traps and insulation gaps behind your roof and walls.</p>
+            <div class="svc-item-price">Diagnostic Service</div>
+          </div>
+          <div class="svc-item">
+            <span class="svc-item-icon">📊</span>
+            <h3>Structural Load Analysis</h3>
+            <p>Professional engineering reports for solar panel preparation or major structural modifications.</p>
+            <div class="svc-item-price">Inquire for Pricing</div>
           </div>
         </div>
       </div>
@@ -3088,35 +3403,36 @@
 
     <div class="svc-cta-band">
       <div>
-        <h2>Not Sure What Treatment You Need?</h2>
-        <p>Book a consultation and Dr Chen will assess your smile, discuss your goals, and recommend the right options —
-          with no pressure and no obligation.</p>
+        <h2>Not Sure Which Roofing Material Is Best?</h2>
+        <p>Book a free 15-minute drone inspection and our expert team will provide a comprehensive report and material
+          recommendations — with absolutely no obligation.</p>
       </div>
-      <button class="btn-teal" onclick="go('booking',null)" style="flex-shrink:0;">Book Consultation</button>
+      <button class="btn-teal" style="background:var(--primary);color:white;" onclick="go('booking',null)"
+        style="flex-shrink:0;">Request Inspection</button>
     </div>
 
     <footer>
       <div class="foot-grid">
         <div>
-          <div class="foot-logo-name">Lumina Dental Studio</div>
-          <div class="foot-logo-sub">Melbourne · Est. 2006</div>
-          <div class="foot-desc">Advanced cosmetic & general dentistry. 188 Collins Street, Melbourne VIC.</div>
+          <div class="foot-logo-name">Apex Roofing Specialists</div>
+          <div class="foot-logo-sub">Melbourne · Est. 2000</div>
+          <div class="foot-desc">Premier roofing and restoration services. GAF Master Elite Contractor.</div>
         </div>
         <div class="foot-col">
-          <h4>Treatments</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="#">Veneers</a></li>
-            <li><a href="#">Whitening</a></li>
-            <li><a href="#">Implants</a></li>
-            <li><a href="#">Invisalign</a></li>
-            <li><a href="#">General</a></li>
+            <li><a href="#">Residential</a></li>
+            <li><a href="#">Commercial</a></li>
+            <li><a href="#">Repairs</a></li>
+            <li><a href="#">Inspections</a></li>
+            <li><a href="#">Materials</a></li>
           </ul>
         </div>
         <div class="foot-col">
-          <h4>Clinic</h4>
+          <h4>Company</h4>
           <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Team</a></li>
+            <li><a href="#">About Apex</a></li>
+            <li><a href="#">The Team</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -3128,7 +3444,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <p>© 2025 Lumina Dental Studio. All rights reserved.</p>
+        <p>© 2025 Apex Roofing Specialists. All rights reserved.</p>
         <div class="foot-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
       </div>
     </footer>
@@ -3141,39 +3457,43 @@
     <div class="booking-layout">
 
       <div class="bleft">
+        <div class="bleft-decoration">🏠</div>
+        <div class="bleft-decoration-2">🛡️</div>
         <div class="bleft-content">
           <div>
-            <div class="chip" style="background:rgba(255,255,255,0.15);color:white;margin-bottom:20px;">Book Online
+            <div class="chip" style="background:rgba(255,255,255,0.15);color:white;margin-bottom:20px;">Fast Quote
+              Request
             </div>
-            <h2>Book Your<br><em>Appointment</em><br>Online</h2>
-            <p>New and existing patients welcome. Emergency same-day appointments available — call us if urgent.</p>
+            <h2>Get Your Free<br><em>Roofing Quote</em><br>Online</h2>
+            <p>Transparent pricing, drone-powered inspections, and zero hidden fees. Melbourne's most trusted roofing
+              team.</p>
             <div class="b-info-list">
               <div class="b-info-item">
                 <div class="b-info-icon">📍</div>
                 <div>
-                  <h4>Our Location</h4><span>Level 2, 188 Collins Street, Melbourne VIC 3000<br>3 min walk from Flinders
-                    St Station</span>
+                  <h4>Service Area</h4><span>All Melbourne Metropolitan Area · Eastern & Western Suburbs · Mornington
+                    Peninsula</span>
                 </div>
               </div>
               <div class="b-info-item">
                 <div class="b-info-icon">⏰</div>
                 <div>
-                  <h4>Opening Hours</h4><span>Mon–Fri 8:00am – 6:00pm<br>Saturday 9:00am – 2:00pm · Emergency 7
-                    days</span>
+                  <h4>Quote Availability</h4><span>Monday–Friday 7:00am – 6:00pm<br>Saturday 8:00am – 4:00pm · Emergency
+                    24/7</span>
                 </div>
               </div>
               <div class="b-info-item">
                 <div class="b-info-icon">💳</div>
                 <div>
-                  <h4>Health Funds</h4><span>HICAPS on-site · All major funds accepted<br>CDBS · DVA · Zip Pay ·
-                    AfterPay Dental</span>
+                  <h4>Financing Options</h4><span>Interest-free payment plans · Zip Pay · All major credit cards
+                    accepted</span>
                 </div>
               </div>
               <div class="b-info-item">
                 <div class="b-info-icon">🚨</div>
                 <div>
-                  <h4>Dental Emergency?</h4><span>Call (03) 9110 2200 — we keep same-day emergency slots open every
-                    weekday.</span>
+                  <h4>Emergency Leak?</h4><span>Call (03) 9110 2200 — our rapid response crew is available 24/7 for
+                    storm repairs.</span>
                 </div>
               </div>
             </div>
@@ -3190,65 +3510,88 @@
       </div>
 
       <div class="bright">
-        <h3>Request an Appointment</h3>
+        <h3>Request a Free Quote</h3>
+
+        <!-- Progress Steps -->
+        <div class="booking-steps">
+          <div class="step active">
+            <div class="step-number">1</div>
+            <div class="step-label">Details</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-label">Confirm</div>
+          </div>
+        </div>
 
         <div class="fg-row">
-          <div class="fg"><label>First Name</label><input type="text" id="dfn" placeholder="e.g. Emily"></div>
-          <div class="fg"><label>Last Name</label><input type="text" id="dln" placeholder="e.g. Nguyen"></div>
+          <div class="fg">
+            <label><span class="field-icon">👤</span> First Name</label>
+            <input type="text" id="rf-fn" placeholder="e.g. Emily">
+          </div>
+          <div class="fg">
+            <label><span class="field-icon">👤</span> Last Name</label>
+            <input type="text" id="rf-ln" placeholder="e.g. Nguyen">
+          </div>
         </div>
-        <div class="fg"><label>Email Address</label><input type="email" id="dem" placeholder="emily@email.com.au"></div>
-        <div class="fg"><label>Phone Number</label><input type="tel" id="dph" placeholder="04XX XXX XXX"></div>
         <div class="fg">
-          <label>Are You a New or Existing Patient?</label>
-          <select id="dtype">
+          <label><span class="field-icon">✉️</span> Email Address</label>
+          <input type="email" id="rf-email" placeholder="emily@email.com.au">
+        </div>
+        <div class="fg">
+          <label><span class="field-icon">📱</span> Phone Number</label>
+          <input type="tel" id="rf-phone" placeholder="04XX XXX XXX">
+        </div>
+        <div class="fg">
+          <label><span class="field-icon">🏘️</span> Property Type</label>
+          <select id="rf-property">
             <option value="">— Please select —</option>
-            <option>New Patient — First Visit</option>
-            <option>Existing Patient</option>
-            <option>Emergency — In Pain Now</option>
+            <option>Residential Home</option>
+            <option>Commercial Building</option>
+            <option>Historical / Heritage</option>
+            <option>Strata / Body Corporate</option>
           </select>
         </div>
         <div class="fg">
-          <label>Treatment / Reason for Visit</label>
-          <select id="dtreat">
-            <option value="">— Select treatment —</option>
-            <optgroup label="General">
-              <option>Check-up & Clean</option>
-              <option>Tooth Pain / Emergency</option>
-              <option>Broken / Chipped Tooth</option>
-              <option>Filling</option>
-              <option>Root Canal</option>
-              <option>Extraction</option>
-              <option>Children's Dentistry</option>
+          <label><span class="field-icon">🛠️</span> Service Needed</label>
+          <select id="rf-service">
+            <option value="">— Select service —</option>
+            <optgroup label="Core Services">
+              <option>Full Roof Replacement</option>
+              <option>Emergency Leak Repair</option>
+              <option>Drone Roof Inspection</option>
+              <option>Gutter Installation</option>
+              <option>Roof Restoration / Painting</option>
+              <option>Structural Reinforcement</option>
+              <option>Chimney Flashing Repair</option>
+              <option>Storm Damage Assessment</option>
             </optgroup>
-            <optgroup label="Cosmetic">
-              <option>Porcelain Veneers Consultation</option>
-              <option>Teeth Whitening (Zoom!)</option>
-              <option>Composite Bonding</option>
-              <option>Smile Makeover Consultation</option>
-              <option>CEREC Crown</option>
-              <option>Gum Contouring</option>
+            <optgroup label="Materials">
+              <option>Colorbond Steel Roofing</option>
+              <option>Teracotta Tile Restoration</option>
+              <option>Asphalt Architectural Shingles</option>
+              <option>Slate Roof Specialist</option>
+              <option>Polycarbonate / Pergola Sheets</option>
             </optgroup>
-            <optgroup label="Orthodontics & Implants">
-              <option>Invisalign Consultation</option>
-              <option>Dental Implant Consultation</option>
-              <option>All-on-4 Consultation</option>
-            </optgroup>
-            <option>Not sure — general enquiry</option>
+            <option>Not sure — general roofing enquiry</option>
           </select>
         </div>
         <div class="fg">
-          <label>Preferred Dentist</label>
-          <select id="ddentist">
+          <label><span class="field-icon">👷</span> Preferred Consultant</label>
+          <select id="rf-consultant">
             <option>No preference — any available</option>
-            <option>Dr Sarah Chen (Cosmetic Specialist)</option>
-            <option>Dr Marcus Webb (Implants & Restorative)</option>
-            <option>Dr Aisha Patel (General & Children)</option>
-            <option>Dr James Liu (Invisalign & Orthodontics)</option>
+            <option>David Miller (Lead Safety Inspector)</option>
+            <option>Sarah Wilson (Senior Estimator)</option>
+            <option>James O'Connor (Operations Manager)</option>
           </select>
         </div>
-        <div class="fg"><label>Preferred Date</label><input type="date" id="ddate" min=""></div>
         <div class="fg">
-          <label>Preferred Time</label>
+          <label><span class="field-icon">📅</span> Preferred Date</label>
+          <input type="date" id="rf-date" min="">
+        </div>
+        <div class="fg">
+          <label><span class="field-icon">🕐</span> Preferred Time</label>
           <div class="time-picker">
             <div class="tp" onclick="selT(this)">8:00 am</div>
             <div class="tp" onclick="selT(this)">9:00 am</div>
@@ -3261,33 +3604,36 @@
           </div>
         </div>
         <div class="fg">
-          <label>Do You Have Any of These? (select all that apply)</label>
+          <label><span class="field-icon">🏘️</span> Specific Project Details (select all that apply)</label>
           <div class="concern-tags">
-            <div class="ctag" onclick="tog(this)">Dental Anxiety</div>
-            <div class="ctag" onclick="tog(this)">Health Fund</div>
-            <div class="ctag" onclick="tog(this)">Pregnancy</div>
-            <div class="ctag" onclick="tog(this)">Heart Condition</div>
-            <div class="ctag" onclick="tog(this)">Diabetes</div>
-            <div class="ctag" onclick="tog(this)">Blood Thinners</div>
-            <div class="ctag" onclick="tog(this)">Latex Allergy</div>
-            <div class="ctag" onclick="tog(this)">Penicillin Allergy</div>
+            <div class="ctag" onclick="tog(this)">Heritage Property</div>
+            <div class="ctag" onclick="tog(this)">Two-Story Building</div>
+            <div class="ctag" onclick="tog(this)">Active Leak</div>
+            <div class="ctag" onclick="tog(this)">Asbestos Concern</div>
+            <div class="ctag" onclick="tog(this)">Insurance Claim</div>
+            <div class="ctag" onclick="tog(this)">Solar Ready</div>
+            <div class="ctag" onclick="tog(this)">Commercial Site</div>
           </div>
         </div>
         <div class="fg">
-          <label>Additional Notes</label>
-          <textarea id="dnotes"
-            placeholder="Any symptoms, concerns, or information you'd like us to know before your appointment…"></textarea>
+          <label><span class="field-icon">💬</span> Additional Notes</label>
+          <textarea id="rf-notes"
+            placeholder="Tell us about your project, specific leaking areas, or access requirements..."></textarea>
         </div>
 
-        <button class="submit-dental" onclick="bookDental()">Confirm Appointment Request ✓</button>
-        <div class="book-success" id="bsuccess">
-          ✅ &nbsp;<strong>Appointment request received!</strong> Our reception team will contact you within 2 hours to
-          confirm your booking. A reminder SMS will be sent 48 hours before your visit. If this is a dental emergency,
-          please call us directly on <strong>(03) 9110 2200</strong>.
+        <button class="rf-submit" onclick="submitQuote()">
+          <span class="btn-icon">📋</span>
+          Submit Quote Request
+          <span class="btn-arrow">→</span>
+        </button>
+        <div class="rf-success" id="rf-success">
+          ✅ &nbsp;<strong>Quote request received!</strong> Our estimating team will review your details and contact you
+          within 2 business hours. For emergency structural support or active leaks, please call us immediately on
+          <strong>(03) 9110 2200</strong>.
         </div>
-        <p class="book-note">Your information is handled in strict confidence in accordance with our Privacy Policy and
-          the Privacy Act 1988. This form does not constitute a confirmed appointment until we contact you to confirm.
-        </p>
+        <p class="book-note">Your information is handled in strict confidence in accordance with our Privacy Policy.
+          This form does not constitute a scheduled project until we provide a formal written contract and confirm start
+          dates.</p>
       </div>
 
     </div>
@@ -3301,9 +3647,9 @@
   <!-- Call Overlay Modal -->
   <div class="call-overlay" id="callOverlay">
     <div class="call-modal">
-      <div class="call-avatar">🦷</div>
-      <h3>AI Receptionist</h3>
-      <p class="call-status" id="callStatus">Ready to assist you with appointments &amp; clinic info.</p>
+      <div class="call-avatar">🏠</div>
+      <h3>AI Project Assistant</h3>
+      <p class="call-status" id="callStatus">Ready to assist you with roofing quotes & emergency repairs.</p>
       <div class="call-actions">
         <button class="call-btn-start" id="callBtnStart" onclick="startRetellCall()">📞 Start Call</button>
         <button class="call-btn-end" id="callBtnEnd" onclick="endRetellCall()">📵 End Call</button>
@@ -3316,8 +3662,8 @@
   <div class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
     <div class="chatbot-header">
       <div>
-        <h3>Clinic Assistant</h3>
-        <small>Ask about services or book an appointment</small>
+        <h3>Apex Support Bot</h3>
+        <small>Ask about roofing services or get a free quote</small>
       </div>
       <button type="button" aria-label="Close chat" id="closeChatbot">×</button>
     </div>
@@ -3342,12 +3688,12 @@
       el.classList.add('on');
     }
     function tog(el) { el.classList.toggle('on'); }
-    function bookDental() {
-      const btn = document.querySelector('.submit-dental');
-      const s = document.getElementById('bsuccess');
+    function submitQuote() {
+      const btn = document.querySelector('.rf-submit');
+      const s = document.getElementById('rf-success');
 
       // Required fields check
-      const req = ['dfn', 'dln', 'dem', 'dph', 'dtype', 'dtreat', 'ddate'];
+      const req = ['rf-fn', 'rf-ln', 'rf-email', 'rf-phone', 'rf-property', 'rf-service', 'rf-date'];
       let ok = true;
       req.forEach(id => {
         const el = document.getElementById(id);
@@ -3368,23 +3714,23 @@
       btn.disabled = true;
 
       const payload = {
-        fn: document.getElementById('dfn').value,
-        ln: document.getElementById('dln').value,
-        em: document.getElementById('dem').value,
-        ph: document.getElementById('dph').value,
-        type: document.getElementById('dtype').value,
-        treat: document.getElementById('dtreat').value,
-        dentist: document.getElementById('ddentist').value,
-        date: document.getElementById('ddate').value,
+        fn: document.getElementById('rf-fn').value,
+        ln: document.getElementById('rf-ln').value,
+        em: document.getElementById('rf-email').value,
+        ph: document.getElementById('rf-phone').value,
+        type: document.getElementById('rf-property').value,
+        service: document.getElementById('rf-service').value,
+        consultant: document.getElementById('rf-consultant').value,
+        date: document.getElementById('rf-date').value,
         time: timeEl.innerText,
         concerns: concerns,
-        notes: document.getElementById('dnotes').value
+        notes: document.getElementById('rf-notes').value
       };
 
       // ⚠️ REPLACE WITH YOUR APPS SCRIPT URL
       const scriptURL = 'https://script.google.com/macros/s/AKfycbyb0CPDw-QTNy8fpTwoLeFz3s7w17u7t2gfqvK9t90Tju8IzT7QRgkIuybBkpZOjvjQ/exec';
 
-      if (scriptURL === 'YOUR_DENTAL_WEBAPP_URL_HERE') {
+      if (scriptURL === 'YOUR_ROOFING_WEBAPP_URL_HERE') {
         // Simulated success if no URL yet
         setTimeout(() => {
           btn.style.display = 'none';
@@ -3406,7 +3752,7 @@
         })
         .catch(e => {
           console.error(e);
-          btn.textContent = 'Confirm Appointment Request ✓';
+          btn.textContent = 'Submit Quote Request ✓';
           btn.disabled = false;
           alert('Oops! There was a problem. Please check your connection or try again.');
         });
@@ -3428,10 +3774,10 @@
 
     // Set min date for appointment to today
     window.addEventListener('DOMContentLoaded', () => {
-      const ddate = document.getElementById('ddate');
-      if (ddate) {
+      const rfDate = document.getElementById('rf-date');
+      if (rfDate) {
         const today = new Date().toISOString().split('T')[0];
-        ddate.setAttribute('min', today);
+        rfDate.setAttribute('min', today);
       }
 
       const chatToggle = document.querySelector('.chatbot-toggle');
@@ -3519,11 +3865,11 @@
     }
 
     function startChatbotSession() {
-      addMessage('Hello! I’m the clinic assistant. I can answer questions about the clinic, our services, or help you book an appointment.');
+      addMessage('Hello! I’m the Apex Roofing assistant. I can answer questions about our residential and commercial roofing services, or help you request a free quote.');
       setChatbotButtons([
-        { label: 'About the clinic', onClick: () => replyToUser('about the clinic') },
-        { label: 'Services offered', onClick: () => replyToUser('services offered') },
-        { label: 'Book an appointment', onClick: () => replyToUser('book an appointment') },
+        { label: 'About Apex Roofing', onClick: () => replyToUser('about the company') },
+        { label: 'Roofing Services', onClick: () => replyToUser('services offered') },
+        { label: 'Get a Free Quote', onClick: () => replyToUser('book an appointment') },
         { label: 'Opening hours & contact', onClick: () => replyToUser('opening hours') }
       ]);
     }
@@ -3540,55 +3886,55 @@
 
     function replyToUser(text) {
       const lower = text.toLowerCase();
-      if (/appointment|book|visit|schedule/.test(lower)) {
-        addMessage('I can help with appointment booking. Would you like me to open the appointment form so you can select a date and time?', 'system');
+      if (/appointment|book|visit|schedule|quote|price|cost/.test(lower)) {
+        addMessage('I can help with a quote request. Would you like me to open the quote form so you can tell us about your project?', 'system');
         setChatbotButtons([
-          { label: 'Open booking form', onClick: () => { addMessage('Yes, please open the booking form.', 'user'); openBooking(); } },
+          { label: 'Open quote form', onClick: () => { addMessage('Yes, please open the quote form.', 'user'); openBooking(); } },
           { label: 'Ask about services', onClick: () => replyToUser('services offered') }
         ]);
         return;
       }
 
-      if (/cosmetic|whitening|veneers|smile design|aesthetic|teeth whitening|zodiac|implants/.test(lower)) {
-        addMessage('Our cosmetic dentistry includes smile makeovers, teeth whitening, veneers, clear aligner treatments, and cosmetic bonding. These services are designed to improve the appearance of your teeth as well as your confidence.', 'system');
+      if (/heritage|slate|historical|restoration|listed|specialty/.test(lower)) {
+        addMessage('We specialize in heritage slate restorations and historical property roofing. Our master craftsmen handle imported slate and traditional metal techniques.', 'system');
         setChatbotButtons([
-          { label: 'How do I book?', onClick: () => replyToUser('book an appointment') },
-          { label: 'Tell me about general dentistry', onClick: () => replyToUser('services offered') }
+          { label: 'Show me heritage projects', onClick: () => { addMessage('Show me projects.', 'user'); go('home', null); } },
+          { label: 'Get a quote', onClick: () => replyToUser('book an appointment') }
         ]);
         return;
       }
 
-      if (/service|treatment|clean|implants|orthodontic|invisalign|check[- ]?up|root canal/.test(lower)) {
-        addMessage('We offer general dentistry, cosmetic treatments, implants, children’s dentistry, Invisalign and emergency care. Would you like help finding the right service or booking a consultation?', 'system');
+      if (/service|treatment|roof|gutter|metal|shingle|replacement|repair|leak/.test(lower)) {
+        addMessage('We offer full roof replacements, emergency leak repairs, gutter installations, and professional drone inspections. Would you like to see our full service menu or get a quote?', 'system');
         setChatbotButtons([
-          { label: 'How do I book?', onClick: () => replyToUser('book an appointment') },
-          { label: 'Tell me about cosmetic dental', onClick: () => replyToUser('cosmetic dentistry') }
+          { label: 'Get a Free Quote', onClick: () => replyToUser('book an appointment') },
+          { label: 'Tell me about metal roofing', onClick: () => replyToUser('metal roofing') }
         ]);
         return;
       }
 
-      if (/about|clinic|location|team|practice|experience|our story/.test(lower)) {
-        addMessage('Lumina Dental Studio is a modern Melbourne clinic delivering premium cosmetic and general dentistry. Our team focuses on gentle care, personalised treatment and practical appointment times.', 'system');
+      if (/about|company|location|team|practice|experience|our story|apex/.test(lower)) {
+        addMessage('Apex Roofing Specialists is a GAF Master Elite certified team based in Melbourne. We focus on structural integrity, premium materials, and 24/7 emergency response.', 'system');
         setChatbotButtons([
           { label: 'Opening hours & contact', onClick: () => replyToUser('opening hours') },
-          { label: 'Book an appointment', onClick: () => replyToUser('book an appointment') }
+          { label: 'Get a Quote', onClick: () => replyToUser('book an appointment') }
         ]);
         return;
       }
 
       if (/hours|open|opening|close|contact|phone|call|address/.test(lower)) {
-        addMessage('We are open Monday to Friday from 8am to 6pm. You can call us at (03) 9110 2200 or use the appointment form to request a consult. Would you like the booking page?', 'system');
+        addMessage('Our office is open Monday to Friday from 7am to 6pm, and Saturday 8am to 4pm. Our emergency crew is available 24/7. You can call us at (03) 9110 2200.', 'system');
         setChatbotButtons([
-          { label: 'Yes, open booking', onClick: () => { addMessage('Yes, open booking.', 'user'); openBooking(); } },
+          { label: 'Get a Quote', onClick: () => { addMessage('I want a quote.', 'user'); openBooking(); } },
           { label: 'Ask about services', onClick: () => replyToUser('services offered') }
         ]);
         return;
       }
 
-      addMessage('I’m here to help with clinic information, available services, or setting up an appointment. You can ask me about our treatments, booking times, or just say “book appointment”.', 'system');
+      addMessage('I’m here to help with roofing information, service details, or getting your project started. You can ask about shingle types, metal roofing, leak repairs, or just say “get a quote”.', 'system');
       setChatbotButtons([
-        { label: 'Book an appointment', onClick: () => replyToUser('book an appointment') },
-        { label: 'What services do you offer?', onClick: () => replyToUser('services offered') }
+        { label: 'Get a Free Quote', onClick: () => replyToUser('book an appointment') },
+        { label: 'Our roofing services', onClick: () => replyToUser('services offered') }
       ]);
     }
 
@@ -3613,7 +3959,7 @@
 
     function openCallOverlay() {
       document.getElementById('callOverlay').classList.add('open');
-      setCallStatus('Ready to assist you with appointments & clinic info.', '');
+      setCallStatus('Ready to assist you with quotes & roofing info.', '');
       document.getElementById('callBtnStart').style.display = 'inline-block';
       document.getElementById('callBtnEnd').style.display = 'none';
     }
@@ -3704,7 +4050,7 @@
 
         retellClient.on('call_ended', () => {
           callActive = false;
-          setCallStatus('Call ended. Thank you for calling Lumina Dental!', 'ended');
+          setCallStatus('Call ended. Thank you for calling Apex Roofing!', 'ended');
           startBtn.style.display = 'inline-block';
           startBtn.disabled = false;
           endBtn.style.display = 'none';
