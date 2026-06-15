@@ -35,6 +35,8 @@
       --gap: 100px;
     }
 
+    
+
     * {
       margin: 0;
       padding: 0;
@@ -2345,6 +2347,28 @@
       padding-bottom: 12px;
     }
 
+    .summary-card .sum-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .summary-card input,
+    .summary-card select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fbfcfd;
+      box-sizing: border-box;
+    }
+
+    .summary-card p { margin-bottom: 14px; color: var(--muted); }
+
+    .summary-card .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px }
+
     .sum-row strong {
       display: inline-block;
       width: 100px;
@@ -3687,7 +3711,7 @@
   <!-- Call Summary Modal -->
   <div class="summary-modal" id="summaryModal" aria-hidden="true">
     <div id="summaryContent"></div>
-    <button class="btn-close-sum" onclick="document.getElementById('summaryModal').classList.remove('open')">Dismiss Summary</button>
+    <!-- <button class="btn-close-sum" onclick="document.getElementById('summaryModal').classList.remove('open')">Dismiss Summary</button> -->
   </div>
 
   <script>
@@ -3981,7 +4005,11 @@
             'Authorization': 'Bearer ' + RETELL_API_KEY,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ agent_id: RETELL_AGENT_ID })
+          body: JSON.stringify({
+            agent_id: RETELL_AGENT_ID,
+            // Friendly instruction to the receptionist AI to ask fields in order
+            instructions: 'Please ask the caller for property type first, then first name, last name, phone number, and email (in that order). Confirm each before moving to the next.'
+          })
         });
         const data = await res.json();
 
@@ -4057,52 +4085,141 @@
           return '';
         };
 
-        // Name from structured analysis if present, else try to parse from transcript
-        let fullName = data.call_analysis?.user_name || '';
-        if (!fullName && transcript) {
-          const nameMatch = transcript.match(/my name is ([A-Z][a-z]+(?: \w+)?)/i) || transcript.match(/this is ([A-Z][a-z]+(?: \w+)?)/i);
-          fullName = nameMatch ? nameMatch[1] : '';
+        // Name extraction: prefer structured, else try multiple transcript patterns
+        let structuredName = (data.call_analysis && data.call_analysis.user_name) ? data.call_analysis.user_name : '';
+        const extractNameFromText = txt => {
+          if (!txt) return { first: '', last: '' };
+          // common patterns: "my name is John Doe", "this is John Doe", "i'm John Doe", "i am John Doe"
+          const patterns = [/my name is ([A-Za-z ,.'-]{2,50})/i, /this is ([A-Za-z ,.'-]{2,50})/i, /i(?:'| a)m ([A-Za-z ,.'-]{2,50})/i];
+          for (const p of patterns) {
+            const m = txt.match(p);
+            if (m && m[1]) {
+              const nameParts = m[1].trim().split(/\s+/);
+              return { first: nameParts.shift() || '', last: nameParts.join(' ') || '' };
+            }
+          }
+          // fallback: look for two capitalized words
+          const caps = txt.match(/([A-Z][a-z]+)\s+([A-Z][a-z]+)/);
+          if (caps) return { first: caps[1], last: caps[2] };
+          return { first: '', last: '' };
+        };
+
+        let nameFirst = '';
+        let nameLast = '';
+        if (structuredName) {
+          const parts = structuredName.trim().split(/\s+/);
+          nameFirst = parts.shift() || '';
+          nameLast = parts.join(' ') || '';
+        } else {
+          const parsed = extractNameFromText(transcript);
+          nameFirst = parsed.first;
+          nameLast = parsed.last;
         }
 
-        let email = data.call_analysis?.custom_variables?.email || findEmail(transcript) || '';
-        let phone = data.call_analysis?.custom_variables?.phone || findPhone(transcript) || '';
-        let property = data.call_analysis?.custom_variables?.property_type || findProperty(transcript) || '';
-
-        // Split name into first/last
-        let first = '';
-        let last = '';
-        if (fullName) {
-          const parts = fullName.trim().split(/\s+/);
-          first = parts.shift() || '';
-          last = parts.join(' ') || '';
-        }
+        let email = (data.call_analysis && data.call_analysis.custom_variables && data.call_analysis.custom_variables.email) || findEmail(transcript) || '';
+        let phone = (data.call_analysis && data.call_analysis.custom_variables && data.call_analysis.custom_variables.phone) || findPhone(transcript) || '';
+        let property = (data.call_analysis && data.call_analysis.custom_variables && data.call_analysis.custom_variables.property_type) || findProperty(transcript) || '';
 
         const booking = {
-          firstName: first || data.call_analysis?.custom_variables?.first_name || 'Not provided',
-          lastName: last || data.call_analysis?.custom_variables?.last_name || 'Not provided',
+          firstName: (nameFirst || (data.call_analysis && data.call_analysis.custom_variables && data.call_analysis.custom_variables.first_name)) || 'Not provided',
+          lastName: (nameLast || (data.call_analysis && data.call_analysis.custom_variables && data.call_analysis.custom_variables.last_name)) || 'Not provided',
           phone: phone || 'Not provided',
           email: email || 'Not provided',
-          property: property || 'Residential Home'
+          property: property || 'Not provided'
         };
 
         // Log booking and show in modal
-        console.log('Booking created (Voice):', booking);
+        console.log('Booking created (Voice - preliminary):', booking);
 
-        content.innerHTML = `
-          <div class="summary-card">
-            <h4>Booking Created</h4>
-            <div class="sum-row"><strong>First:</strong> <span>${booking.firstName}</span></div>
-            <div class="sum-row"><strong>Last:</strong> <span>${booking.lastName}</span></div>
-            <div class="sum-row"><strong>Phone:</strong> <span>${booking.phone}</span></div>
-            <div class="sum-row"><strong>Email:</strong> <span>${booking.email}</span></div>
-            <div class="sum-row"><strong>Property:</strong> <span>${booking.property}</span></div>
-            <p class="sum-footer">Booking stored to console ✓</p>
-          </div>
-        `;
-        setCallStatus('Booking created from call.', 'live');
+        // If any key fields are missing, show a short form (in the requested order)
+        const missing = [];
+        if (!booking.property || booking.property === 'Not provided' || booking.property === '') missing.push('property');
+        if (!booking.firstName || booking.firstName === 'Not provided') missing.push('firstName');
+        if (!booking.lastName || booking.lastName === 'Not provided') missing.push('lastName');
+        if (!booking.phone || booking.phone === 'Not provided') missing.push('phone');
+        if (!booking.email || booking.email === 'Not provided') missing.push('email');
+
+        if (missing.length > 0) {
+          // Build short form in correct order: property, first, last, phone, email
+          content.innerHTML = `
+            <div class="summary-card">
+              <h4>Confirm Booking Details</h4>
+              <p>Please confirm or enter the details the receptionist collected (asked in order).</p>
+              <div class="sum-row"><strong>Property:</strong>
+                <select id="booking-property">
+                  <option value="" ${booking.property==='Not provided'?'selected':''}>— Please select —</option>
+                  <option value="Residential Home" ${booking.property==='Residential Home'?'selected':''}>Residential Home</option>
+                  <option value="Commercial Building" ${booking.property==='Commercial Building'?'selected':''}>Commercial Building</option>
+                  <option value="Heritage / Historical" ${booking.property==='Heritage / Historical'?'selected':''}>Heritage / Historical</option>
+                  <option value="Strata / Body Corporate" ${booking.property==='Strata / Body Corporate'?'selected':''}>Strata / Body Corporate</option>
+                </select>
+              </div>
+              <div class="sum-row"><strong>First:</strong><input id="booking-first" value="${booking.firstName==='Not provided'?'':booking.firstName}" placeholder="First name"></div>
+              <div class="sum-row"><strong>Last:</strong><input id="booking-last" value="${booking.lastName==='Not provided'?'':booking.lastName}" placeholder="Last name"></div>
+              <div class="sum-row"><strong>Phone:</strong><input id="booking-phone" value="${booking.phone==='Not provided'?'':booking.phone}" placeholder="e.g. 04XX XXX XXX"></div>
+              <div class="sum-row"><strong>Email:</strong><input id="booking-email" value="${booking.email==='Not provided'?'':booking.email}" placeholder="email@example.com"></div>
+              <div class="actions"><button class="btn-outline-teal" onclick="document.getElementById('summaryModal').classList.remove('open')">Cancel</button><button class="btn-teal" onclick="finalizeBooking()">Create Booking</button></div>
+            </div>
+          `;
+          setCallStatus('Please confirm missing booking fields.', 'connecting');
+        } else {
+          // All present — finalize
+          console.log('Booking created (Voice):', booking);
+          content.innerHTML = `
+            <div class="summary-card">
+              <h4>Booking Created</h4>
+              <div class="sum-row"><strong>First:</strong> <span>${booking.firstName}</span></div>
+              <div class="sum-row"><strong>Last:</strong> <span>${booking.lastName}</span></div>
+              <div class="sum-row"><strong>Phone:</strong> <span>${booking.phone}</span></div>
+              <div class="sum-row"><strong>Email:</strong> <span>${booking.email}</span></div>
+              <div class="sum-row"><strong>Property:</strong> <span>${booking.property}</span></div>
+              <p class="sum-footer">Booking stored to console ✓</p>
+            </div>
+          `;
+          setCallStatus('Booking created from call.', 'live');
+        }
       } catch (err) {
         content.innerHTML = '<p class="error">Failed to fetch call analysis. Data logged to console.</p>';
       }
+    }
+
+    function finalizeBooking() {
+      const propertyEl = document.getElementById('booking-property');
+      const property = propertyEl ? propertyEl.value : 'Residential Home';
+      const firstEl = document.getElementById('booking-first');
+      const lastEl = document.getElementById('booking-last');
+      const phoneEl = document.getElementById('booking-phone');
+      const emailEl = document.getElementById('booking-email');
+
+      const first = firstEl && firstEl.value ? firstEl.value.trim() : 'Not provided';
+      const last = lastEl && lastEl.value ? lastEl.value.trim() : 'Not provided';
+      const phone = phoneEl && phoneEl.value ? phoneEl.value.trim() : 'Not provided';
+      const email = emailEl && emailEl.value ? emailEl.value.trim() : 'Not provided';
+
+      const booking = {
+        firstName: first,
+        lastName: last,
+        phone: phone,
+        email: email,
+        property: property
+      };
+
+      console.log('Booking finalized (Voice):', booking);
+
+      const content = document.getElementById('summaryContent');
+      if (!content) return;
+      content.innerHTML = `
+        <div class="summary-card">
+          <h4>Booking Created</h4>
+          <div class="sum-row"><strong>First:</strong> <span>${booking.firstName}</span></div>
+          <div class="sum-row"><strong>Last:</strong> <span>${booking.lastName}</span></div>
+          <div class="sum-row"><strong>Phone:</strong> <span>${booking.phone}</span></div>
+          <div class="sum-row"><strong>Email:</strong> <span>${booking.email}</span></div>
+          <div class="sum-row"><strong>Property:</strong> <span>${booking.property}</span></div>
+          <p class="sum-footer">Booking stored to console ✓</p>
+        </div>
+      `;
+      setCallStatus('Booking finalized and stored.', 'live');
     }
   </script>
 </body>
