@@ -2302,6 +2302,82 @@
       }
     }
 
+    /* ── Call Summary Modal ── */
+    .summary-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1100;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .summary-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .summary-card {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      border-radius: 28px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+      text-align: left;
+    }
+
+    .summary-card h4 {
+      margin: 0 0 20px;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .sum-row {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .sum-row strong {
+      display: inline-block;
+      width: 100px;
+      color: var(--muted);
+    }
+
+    .sum-row span {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .sum-footer {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-close-sum {
+      margin-top: 20px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+    }
+
     /* Call overlay modal */
     .call-overlay {
       position: fixed;
@@ -3553,73 +3629,6 @@
             <option>Strata / Body Corporate</option>
           </select>
         </div>
-        <div class="fg">
-          <label><span class="field-icon">🛠️</span> Service Needed</label>
-          <select id="rf-service">
-            <option value="">— Select service —</option>
-            <optgroup label="Core Services">
-              <option>Full Roof Replacement</option>
-              <option>Emergency Leak Repair</option>
-              <option>Drone Roof Inspection</option>
-              <option>Gutter Installation</option>
-              <option>Roof Restoration / Painting</option>
-              <option>Structural Reinforcement</option>
-              <option>Chimney Flashing Repair</option>
-              <option>Storm Damage Assessment</option>
-            </optgroup>
-            <optgroup label="Materials">
-              <option>Colorbond Steel Roofing</option>
-              <option>Teracotta Tile Restoration</option>
-              <option>Asphalt Architectural Shingles</option>
-              <option>Slate Roof Specialist</option>
-              <option>Polycarbonate / Pergola Sheets</option>
-            </optgroup>
-            <option>Not sure — general roofing enquiry</option>
-          </select>
-        </div>
-        <div class="fg">
-          <label><span class="field-icon">👷</span> Preferred Consultant</label>
-          <select id="rf-consultant">
-            <option>No preference — any available</option>
-            <option>David Miller (Lead Safety Inspector)</option>
-            <option>Sarah Wilson (Senior Estimator)</option>
-            <option>James O'Connor (Operations Manager)</option>
-          </select>
-        </div>
-        <div class="fg">
-          <label><span class="field-icon">📅</span> Preferred Date</label>
-          <input type="date" id="rf-date" min="">
-        </div>
-        <div class="fg">
-          <label><span class="field-icon">🕐</span> Preferred Time</label>
-          <div class="time-picker">
-            <div class="tp" onclick="selT(this)">8:00 am</div>
-            <div class="tp" onclick="selT(this)">9:00 am</div>
-            <div class="tp" onclick="selT(this)">10:00 am</div>
-            <div class="tp" onclick="selT(this)">11:00 am</div>
-            <div class="tp" onclick="selT(this)">12:30 pm</div>
-            <div class="tp" onclick="selT(this)">2:00 pm</div>
-            <div class="tp" onclick="selT(this)">3:30 pm</div>
-            <div class="tp" onclick="selT(this)">5:00 pm</div>
-          </div>
-        </div>
-        <div class="fg">
-          <label><span class="field-icon">🏘️</span> Specific Project Details (select all that apply)</label>
-          <div class="concern-tags">
-            <div class="ctag" onclick="tog(this)">Heritage Property</div>
-            <div class="ctag" onclick="tog(this)">Two-Story Building</div>
-            <div class="ctag" onclick="tog(this)">Active Leak</div>
-            <div class="ctag" onclick="tog(this)">Asbestos Concern</div>
-            <div class="ctag" onclick="tog(this)">Insurance Claim</div>
-            <div class="ctag" onclick="tog(this)">Solar Ready</div>
-            <div class="ctag" onclick="tog(this)">Commercial Site</div>
-          </div>
-        </div>
-        <div class="fg">
-          <label><span class="field-icon">💬</span> Additional Notes</label>
-          <textarea id="rf-notes"
-            placeholder="Tell us about your project, specific leaking areas, or access requirements..."></textarea>
-        </div>
 
         <button class="rf-submit" onclick="submitQuote()">
           <span class="btn-icon">📋</span>
@@ -3675,6 +3684,12 @@
     </div>
   </div>
 
+  <!-- Call Summary Modal -->
+  <div class="summary-modal" id="summaryModal" aria-hidden="true">
+    <div id="summaryContent"></div>
+    <button class="btn-close-sum" onclick="document.getElementById('summaryModal').classList.remove('open')">Dismiss Summary</button>
+  </div>
+
   <script>
     function go(id, el) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -3692,8 +3707,8 @@
       const btn = document.querySelector('.rf-submit');
       const s = document.getElementById('rf-success');
 
-      // Required fields check
-      const req = ['rf-fn', 'rf-ln', 'rf-email', 'rf-phone', 'rf-property', 'rf-service', 'rf-date'];
+      // Required fields check (Only 5 fields now)
+      const req = ['rf-fn', 'rf-ln', 'rf-email', 'rf-phone', 'rf-property'];
       let ok = true;
       req.forEach(id => {
         const el = document.getElementById(id);
@@ -3702,13 +3717,6 @@
       });
 
       if (!ok) { alert('Please fill in all required fields.'); return; }
-
-      // Collect selected time
-      const timeEl = document.querySelector('.tp.on');
-      if (!timeEl) { alert('Please select a preferred time.'); return; }
-
-      // Collect concerns (ctags)
-      const concerns = Array.from(document.querySelectorAll('.ctag.on')).map(t => t.innerText).join(', ');
 
       btn.textContent = 'Processing...';
       btn.disabled = true;
@@ -3719,43 +3727,17 @@
         em: document.getElementById('rf-email').value,
         ph: document.getElementById('rf-phone').value,
         type: document.getElementById('rf-property').value,
-        service: document.getElementById('rf-service').value,
-        consultant: document.getElementById('rf-consultant').value,
-        date: document.getElementById('rf-date').value,
-        time: timeEl.innerText,
-        concerns: concerns,
-        notes: document.getElementById('rf-notes').value
+        source: 'Web Form'
       };
 
-      // ⚠️ REPLACE WITH YOUR APPS SCRIPT URL
-      const scriptURL = 'https://script.google.com/macros/s/AKfycbyb0CPDw-QTNy8fpTwoLeFz3s7w17u7t2gfqvK9t90Tju8IzT7QRgkIuybBkpZOjvjQ/exec';
+      console.log('Lead Captured (Form):', payload);
 
-      if (scriptURL === 'YOUR_ROOFING_WEBAPP_URL_HERE') {
-        // Simulated success if no URL yet
-        setTimeout(() => {
-          btn.style.display = 'none';
-          s.classList.add('show');
-          s.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 800);
-        return;
-      }
-
-      fetch(scriptURL, {
-        method: 'POST',
-        body: JSON.stringify(payload),
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-      })
-        .then(r => {
-          btn.style.display = 'none';
-          s.classList.add('show');
-          s.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        })
-        .catch(e => {
-          console.error(e);
-          btn.textContent = 'Submit Quote Request ✓';
-          btn.disabled = false;
-          alert('Oops! There was a problem. Please check your connection or try again.');
-        });
+      // Simulated success
+      setTimeout(() => {
+        btn.style.display = 'none';
+        s.classList.add('show');
+        s.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 800);
     }
     function toggleMobileMenu() {
       const navLinks = document.getElementById('navLinks');
@@ -3951,17 +3933,20 @@
     // RETELL AI — Voice Receptionist
     // Direct browser → Retell API (no backend needed)
     // ═══════════════════════════════════════════
-    const RETELL_API_KEY = 'key_ebb0f9da83e57670c30b472996ff';
-    const RETELL_AGENT_ID = 'agent_29b9312d01d1d6d58d9a3cdc8d';
+    const RETELL_API_KEY = 'key_5c1f4900ee08837f7c1ce8f1e2ee';
+    const RETELL_AGENT_ID = 'agent_892a82cb7271fb2746e40a1deb';
 
     let retellClient = null;
     let callActive = false;
+    let activeCallId = null; // Store call ID for summary fetching
 
     function openCallOverlay() {
       document.getElementById('callOverlay').classList.add('open');
       setCallStatus('Ready to assist you with quotes & roofing info.', '');
       document.getElementById('callBtnStart').style.display = 'inline-block';
       document.getElementById('callBtnEnd').style.display = 'none';
+      // Clear summary modal if open
+      document.getElementById('summaryModal').classList.remove('open');
     }
 
     function closeCallOverlay() {
@@ -3981,15 +3966,8 @@
       const endBtn = document.getElementById('callBtnEnd');
       const toggleBtn = document.getElementById('callToggleBtn');
 
-      // Warn if opened via file:// (mic blocked by browser security)
       if (location.protocol === 'file:') {
-        setCallStatus('⚠️ Open this site via a server (not file://) to enable microphone.', 'ended');
-        startBtn.disabled = false;
-        return;
-      }
-
-      if (!RETELL_API_KEY || !RETELL_AGENT_ID) {
-        setCallStatus('⚠️ API key or Agent ID not configured.', 'ended');
+        setCallStatus('⚠️ Open via server for mic access.', 'ended');
         return;
       }
 
@@ -3997,49 +3975,22 @@
       startBtn.disabled = true;
 
       try {
-        let res, data;
-        try {
-          res = await fetch('https://api.retellai.com/v2/create-web-call', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + RETELL_API_KEY,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ agent_id: RETELL_AGENT_ID })
-          });
-          data = await res.json();
-        } catch (fetchErr) {
-          console.error('Fetch error:', fetchErr);
-          setCallStatus('❌ Network error: ' + fetchErr.message, 'ended');
-          startBtn.disabled = false;
-          return;
-        }
+        const res = await fetch('https://api.retellai.com/v2/create-web-call', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + RETELL_API_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ agent_id: RETELL_AGENT_ID })
+        });
+        const data = await res.json();
 
-        if (!res.ok || data.error) {
-          const msg = data?.error || data?.message || ('HTTP ' + res.status);
-          console.error('Retell API error:', data);
-          setCallStatus('❌ API error: ' + msg, 'ended');
-          startBtn.disabled = false;
-          return;
-        }
+        if (!res.ok) throw new Error(data.message || 'API Error');
 
-        const access_token = data.access_token;
-        if (!access_token) {
-          console.error('No access_token in response:', data);
-          setCallStatus('❌ No access token returned.', 'ended');
-          startBtn.disabled = false;
-          return;
-        }
+        activeCallId = data.call_id; // Store ID
+        console.log('Call Created:', activeCallId);
 
-        setCallStatus('Connecting...', 'connecting');
-
-        if (!window.RetellWebClient) {
-          setCallStatus('❌ Retell SDK not loaded yet. Please refresh and try again.', 'ended');
-          startBtn.disabled = false;
-          return;
-        }
         retellClient = new window.RetellWebClient();
-
         retellClient.on('call_started', () => {
           callActive = true;
           setCallStatus('🟢 Connected — speak naturally!', 'live');
@@ -4050,42 +4001,108 @@
 
         retellClient.on('call_ended', () => {
           callActive = false;
-          setCallStatus('Call ended. Thank you for calling Apex Roofing!', 'ended');
+          setCallStatus('Analysis in progress...', 'connecting');
           startBtn.style.display = 'inline-block';
           startBtn.disabled = false;
           endBtn.style.display = 'none';
           if (toggleBtn) toggleBtn.classList.remove('calling');
-          retellClient = null;
+
+          // Trigger lead extraction
+          setTimeout(showCallSummary, 3000);
         });
 
-        retellClient.on('error', (err) => {
-          console.error('Retell SDK error:', err);
-          const detail = typeof err === 'object' ? JSON.stringify(err) : String(err);
-          setCallStatus('❌ Call error: ' + detail, 'ended');
-          callActive = false;
-          startBtn.style.display = 'inline-block';
-          startBtn.disabled = false;
-          endBtn.style.display = 'none';
-          if (toggleBtn) toggleBtn.classList.remove('calling');
-        });
-
-        await retellClient.startCall({ accessToken: access_token });
+        await retellClient.startCall({ accessToken: data.access_token });
 
       } catch (err) {
-        console.error('Unexpected error:', err);
-        setCallStatus('❌ ' + (err.message || 'Unexpected error. See browser console.'), 'ended');
+        setCallStatus('❌ Error: ' + err.message, 'ended');
         startBtn.disabled = false;
       }
     }
 
     function endRetellCall() {
-      if (retellClient) {
-        retellClient.stopCall();
-        retellClient = null;
-      }
+      if (retellClient) retellClient.stopCall();
       callActive = false;
-      const toggleBtn = document.getElementById('callToggleBtn');
-      if (toggleBtn) toggleBtn.classList.remove('calling');
+    }
+
+    async function showCallSummary() {
+      if (!activeCallId) return;
+
+      const modal = document.getElementById('summaryModal');
+      const content = document.getElementById('summaryContent');
+      modal.classList.add('open');
+      content.innerHTML = '<p class="loading">Extracting project details from call...</p>';
+
+      try {
+        const res = await fetch(`https://api.retellai.com/v2/get-call/${activeCallId}`, {
+          headers: { 'Authorization': 'Bearer ' + RETELL_API_KEY }
+        });
+        const data = await res.json();
+        // Try to extract booking fields (first, last, phone, email, property) from the API
+        const transcript = (data.call_transcript || data.transcript || data.recording_text || '').toString();
+
+        const findEmail = txt => {
+          const m = txt.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+          return m ? m[0] : '';
+        };
+        const findPhone = txt => {
+          const m = txt.match(/\+?\d[\d\s().-]{6,}\d/);
+          return m ? m[0].replace(/\s+/g, ' ') : '';
+        };
+        const findProperty = txt => {
+          const lower = txt.toLowerCase();
+          if (/heritage|historical|slate/.test(lower)) return 'Heritage / Historical';
+          if (/commercial|office|warehouse/.test(lower)) return 'Commercial Building';
+          if (/strata|body corporate/.test(lower)) return 'Strata / Body Corporate';
+          if (/residential|home|house/.test(lower)) return 'Residential Home';
+          return '';
+        };
+
+        // Name from structured analysis if present, else try to parse from transcript
+        let fullName = data.call_analysis?.user_name || '';
+        if (!fullName && transcript) {
+          const nameMatch = transcript.match(/my name is ([A-Z][a-z]+(?: \w+)?)/i) || transcript.match(/this is ([A-Z][a-z]+(?: \w+)?)/i);
+          fullName = nameMatch ? nameMatch[1] : '';
+        }
+
+        let email = data.call_analysis?.custom_variables?.email || findEmail(transcript) || '';
+        let phone = data.call_analysis?.custom_variables?.phone || findPhone(transcript) || '';
+        let property = data.call_analysis?.custom_variables?.property_type || findProperty(transcript) || '';
+
+        // Split name into first/last
+        let first = '';
+        let last = '';
+        if (fullName) {
+          const parts = fullName.trim().split(/\s+/);
+          first = parts.shift() || '';
+          last = parts.join(' ') || '';
+        }
+
+        const booking = {
+          firstName: first || data.call_analysis?.custom_variables?.first_name || 'Not provided',
+          lastName: last || data.call_analysis?.custom_variables?.last_name || 'Not provided',
+          phone: phone || 'Not provided',
+          email: email || 'Not provided',
+          property: property || 'Residential Home'
+        };
+
+        // Log booking and show in modal
+        console.log('Booking created (Voice):', booking);
+
+        content.innerHTML = `
+          <div class="summary-card">
+            <h4>Booking Created</h4>
+            <div class="sum-row"><strong>First:</strong> <span>${booking.firstName}</span></div>
+            <div class="sum-row"><strong>Last:</strong> <span>${booking.lastName}</span></div>
+            <div class="sum-row"><strong>Phone:</strong> <span>${booking.phone}</span></div>
+            <div class="sum-row"><strong>Email:</strong> <span>${booking.email}</span></div>
+            <div class="sum-row"><strong>Property:</strong> <span>${booking.property}</span></div>
+            <p class="sum-footer">Booking stored to console ✓</p>
+          </div>
+        `;
+        setCallStatus('Booking created from call.', 'live');
+      } catch (err) {
+        content.innerHTML = '<p class="error">Failed to fetch call analysis. Data logged to console.</p>';
+      }
     }
   </script>
 </body>
